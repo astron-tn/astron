@@ -260,7 +260,6 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-8 text-xs font-grotesk uppercase tracking-[0.22em] text-zinc-400">
-        <a href="#stage-3d" onclick="playUiClickSound()" class="hover:text-white transition">Studio</a>
         <a href="#collection" onclick="playUiClickSound()" class="hover:text-white transition">Le Tee</a>
         <a href="#tech-lab" onclick="playUiClickSound()" class="hover:text-white transition">Tech Lab</a>
         <a href="#size-finder" onclick="playUiClickSound()" class="hover:text-white transition">Guide des Tailles</a>
@@ -362,33 +361,6 @@
           <div class="text-white font-semibold">Livraison Offerte</div>
           <div class="text-zinc-400 text-[11px]">Dès 150 TND d'achats</div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STUDIO LOOKBOOK — CADRE IMAGE UNIQUEMENT (FACE / DOS) -->
-  <section id="stage-3d" class="relative z-10 max-w-md mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-8 sm:pb-10">
-    <div id="stage-3d-card" class="relative rounded-2xl border border-white/12 overflow-hidden bg-[#07090d] select-none shadow-[0_20px_60px_rgba(0,0,0,0.85)]">
-      <img id="stage-img" alt="ASTRON Obsidian Compression Tee — vue de face" width="1024" height="1280"
-           decoding="async" class="fade-img block w-full h-auto aspect-[4/5] object-cover">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_62%,rgba(4,5,7,0.55)_100%)] pointer-events-none"></div>
-      <div class="absolute top-4 left-4 bg-black/75 sm:backdrop-blur-md border border-white/10 text-zinc-200 text-[10px] font-grotesk uppercase tracking-[0.22em] px-3.5 py-1.5 rounded-full pointer-events-none">
-        ASTRON STUDIO • FACE / DOS
-      </div>
-      <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 bg-black/75 sm:backdrop-blur-md border border-white/10 p-1 rounded-xl">
-          <button type="button" data-view="front" onclick="setStudioView('front'); playUiClickSound();" aria-pressed="true"
-            class="sv-btn px-3.5 py-2 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold transition cursor-pointer border bg-white text-obsidian border-white">
-            Vue Face
-          </button>
-          <button type="button" data-view="back" onclick="setStudioView('back'); playUiClickSound();" aria-pressed="false"
-            class="sv-btn px-3.5 py-2 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold transition cursor-pointer border bg-steel text-zinc-200 hover:text-white border-white/15">
-            Vue Dos
-          </button>
-        </div>
-        <span id="stage-gsm-tag" class="bg-black/75 sm:backdrop-blur-md border border-white/10 px-3.5 py-2 rounded-xl text-[11px] font-grotesk uppercase tracking-widest text-zinc-200 pointer-events-none">
-          250 GSM
-        </span>
       </div>
     </div>
   </section>
@@ -697,7 +669,6 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs font-grotesk uppercase tracking-widest text-zinc-400">
-        <a href="#stage-3d" class="hover:text-white transition">Studio</a>
         <a href="#collection" class="hover:text-white transition">Le Tee</a>
         <a href="#size-finder" class="hover:text-white transition">Guide des Tailles</a>
         <button type="button" onclick="toggleAdminConsole()" class="hover:text-white transition">Console COD</button>
@@ -716,7 +687,7 @@
         <span class="font-grotesk text-xs uppercase tracking-[0.22em] text-zinc-300 font-bold">DÉTAILS TECHNIQUES DU PRODUIT</span>
         <button type="button" onclick="closeQuickView()" aria-label="Fermer" class="text-zinc-400 hover:text-white text-2xl leading-none cursor-pointer px-1">&times;</button>
       </div>
-      <div id="quickview-content" class="p-5 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+      <div id="quickview-content" class="p-5 sm:p-8 grid grid-cols-1 gap-6 items-center">
         <!-- Rendered dynamically -->
       </div>
     </div>
@@ -1084,7 +1055,7 @@
       renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_COARSE ? 1 : 1.5));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.55;
+      renderer.toneMappingExposure = 1.45;
 
       starGroup = new THREE.Group();
       scene.add(starGroup);
@@ -1107,23 +1078,22 @@
         bevelThickness: 0.09,
         bevelSize: 0.06,
         bevelOffset: 0,
-        bevelSegments: IS_COARSE ? 3 : 6
+        bevelSegments: IS_COARSE ? 3 : 5
       };
 
       const upperGeo = new THREE.ExtrudeGeometry(upperStarShape, extrudeSettings);
       upperGeo.translate(0, 0.55, -0.11);
 
       const metallicStarMat = new THREE.MeshStandardMaterial({
-        color: 0x2e323b,
-        metalness: 1.0,
-        roughness: 0.12,
-        envMapIntensity: 1.2
+        color: 0x262930,
+        metalness: 0.95,
+        roughness: 0.18
       });
 
       starGroup.add(new THREE.Mesh(upperGeo, metallicStarMat));
 
       const upperEdges = new THREE.EdgesGeometry(upperGeo, 25);
-      const edgeMat = new THREE.LineBasicMaterial({ color: 0xf4f4f5, transparent: true, opacity: 0.6 });
+      const edgeMat = new THREE.LineBasicMaterial({ color: 0xe4e4e7, transparent: true, opacity: 0.45 });
       starGroup.add(new THREE.LineSegments(upperEdges, edgeMat));
 
       const ambientLight = new THREE.AmbientLight(0xd4d4d8, 0.45);
@@ -1140,10 +1110,6 @@
       const rimLight2 = new THREE.PointLight(0x94a3b8, 3.0, 22);
       rimLight2.position.set(4.8, -2.5, 3);
       scene.add(rimLight2);
-
-      const backLight = new THREE.PointLight(0xffffff, 2.6, 24);
-      backLight.position.set(0, 3.2, -4.5);
-      scene.add(backLight);
 
       // Drag Controls (souris + tactile)
       const onDown = (clientX, clientY) => {
@@ -1210,16 +1176,12 @@
 
       const elapsed = (Date.now() - startTime) / 1000;
 
-      if (!isDragging) {
-        targetRotation.y += 0.0075;
-        targetRotation.x = 0.1 + Math.sin(elapsed * 0.9) * 0.08;
-      }
+      if (!isDragging) targetRotation.y += 0.0055;
       starGroup.rotation.y += (targetRotation.y - starGroup.rotation.y) * 0.08;
       starGroup.rotation.x += (targetRotation.x - starGroup.rotation.x) * 0.08;
-      starGroup.rotation.z = Math.sin(elapsed * 0.7) * 0.05;
       starGroup.position.y = Math.sin(elapsed * 1.5) * 0.14;
 
-      if (rimLight1) rimLight1.intensity = 4.2 + Math.sin(elapsed * 2.2) * 0.8;
+      if (rimLight1) rimLight1.intensity = 3.8 + Math.sin(elapsed * 2.2) * 0.7;
 
       renderer.render(scene, camera);
     }
@@ -1320,30 +1282,26 @@
       if (!mount) return;
 
       mount.innerHTML = `
-        <article class="obsidian-card rounded-3xl overflow-hidden max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2">
-          <div class="relative bg-[#07090d] border-b md:border-b-0 md:border-r border-white/[0.08]">
-            <img id="prod-main-img" src="${PRODUCT.images[productView]}" alt="${imgAlt(productView)}"
-                 width="1024" height="1280" loading="lazy" decoding="async"
-                 class="fade-img block w-full h-auto aspect-[4/5] object-cover">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_64%,rgba(4,5,7,0.5)_100%)] pointer-events-none"></div>
-            <span class="absolute top-4 left-4 bg-black/75 sm:backdrop-blur-md border border-white/15 text-white text-[10px] font-grotesk font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full pointer-events-none">
+        <article class="obsidian-card rounded-3xl overflow-hidden max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2">
+          <div class="relative bg-[#07090d] select-none">
+            <img id="prod-main-img" src="${PRODUCT.images[productView]}" alt="${imgAlt(productView)}" width="1024" height="1280"
+                 decoding="async" class="fade-img block w-full h-auto aspect-[4/5] md:h-full object-cover">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_62%,rgba(4,5,7,0.5)_100%)] pointer-events-none"></div>
+            <div class="absolute top-4 left-4 bg-black/75 border border-white/10 text-zinc-200 text-[10px] font-grotesk uppercase tracking-[0.22em] px-3 py-1.5 rounded-full pointer-events-none">
               ${PRODUCT.tag}
-            </span>
-            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 bg-black/75 sm:backdrop-blur-md border border-white/10 p-1 rounded-xl">
-                <button type="button" data-view="front" onclick="setProductView('front'); playUiClickSound();" aria-pressed="${productView === 'front'}"
-                  class="pv-btn px-3.5 py-1.5 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold border transition cursor-pointer">Face</button>
-                <button type="button" data-view="back" onclick="setProductView('back'); playUiClickSound();" aria-pressed="${productView === 'back'}"
-                  class="pv-btn px-3.5 py-1.5 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold border transition cursor-pointer">Dos</button>
-              </div>
-              <button type="button" onclick="openQuickView(); playUiClickSound();"
-                class="bg-black/75 sm:backdrop-blur-md hover:bg-white text-zinc-200 hover:text-obsidian border border-white/15 text-[10px] font-grotesk uppercase tracking-wider px-3.5 py-2 rounded-xl transition cursor-pointer">
-                Détails
+            </div>
+            <div class="absolute bottom-4 left-4 flex items-center gap-1.5 bg-black/75 border border-white/10 p-1 rounded-xl">
+              <button type="button" data-view="front" onclick="setProductView('front'); playUiClickSound();" aria-pressed="${productView === 'front'}"
+                class="pv-btn px-3.5 py-1.5 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold border transition cursor-pointer ${productView === 'front' ? 'bg-white text-obsidian border-white' : 'bg-black/70 text-zinc-200 border-white/20 hover:bg-black/90'}">
+                Vue Face
+              </button>
+              <button type="button" data-view="back" onclick="setProductView('back'); playUiClickSound();" aria-pressed="${productView === 'back'}"
+                class="pv-btn px-3.5 py-1.5 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold border transition cursor-pointer ${productView === 'back' ? 'bg-white text-obsidian border-white' : 'bg-black/70 text-zinc-200 border-white/20 hover:bg-black/90'}">
+                Vue Dos
               </button>
             </div>
           </div>
-
-          <div class="p-5 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="p-5 sm:p-8 flex flex-col justify-center gap-6">
             <div class="space-y-4">
               <div class="flex items-start justify-between gap-3">
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">${PRODUCT.name}</h3>
@@ -1396,6 +1354,10 @@
                 <span>✓ Paiement à la livraison</span>
                 <span>✓ 24–48h en Tunisie</span>
               </div>
+              <button type="button" onclick="openQuickView(); playUiClickSound();"
+                class="w-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-white/25 text-zinc-200 font-grotesk text-[11px] uppercase tracking-[0.2em] py-3 rounded-xl transition cursor-pointer">
+                Détails techniques
+              </button>
             </div>
           </div>
         </article>
@@ -1415,11 +1377,7 @@
       if (!content) return;
 
       content.innerHTML = `
-        <div class="relative rounded-2xl border border-white/10 overflow-hidden bg-[#07090d]">
-          <img src="${PRODUCT.images[productView]}" alt="${imgAlt(productView)}" width="1024" height="1280"
-               decoding="async" class="block w-full h-auto aspect-[4/5] object-cover">
-        </div>
-        <div class="space-y-4">
+        <div class="space-y-4 sm:col-span-2">
           <h4 class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">${PRODUCT.name}</h4>
           <div class="flex flex-wrap items-center gap-2 text-xs font-grotesk">
             <span class="bg-white/10 border border-white/20 px-3 py-1 rounded-lg text-white font-mono">${PRODUCT.gsm}</span>
@@ -1954,8 +1912,6 @@
       startGlobalStarfield();
       init3DHero();
       animate3D();
-      const stageImg = document.getElementById('stage-img');
-      if (stageImg) stageImg.src = PRODUCT.images.front;
       renderProductCard();
       updateCartUI();
       renderAdminDashboard();
