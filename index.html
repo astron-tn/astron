@@ -1048,12 +1048,12 @@
 
       renderer = new THREE.WebGLRenderer({
         canvas,
-        antialias: !IS_COARSE,
+        antialias: true,
         alpha: true,
         powerPreference: 'high-performance'
       });
       renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_COARSE ? 1 : 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_COARSE ? 2 : 1.5));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.45;
 
@@ -1078,7 +1078,7 @@
         bevelThickness: 0.09,
         bevelSize: 0.06,
         bevelOffset: 0,
-        bevelSegments: IS_COARSE ? 3 : 5
+        bevelSegments: 5
       };
 
       const upperGeo = new THREE.ExtrudeGeometry(upperStarShape, extrudeSettings);
@@ -1087,14 +1087,24 @@
       const metallicStarMat = new THREE.MeshStandardMaterial({
         color: 0x262930,
         metalness: 0.95,
-        roughness: 0.18
+        roughness: 0.18,
+        polygonOffset: true,
+        polygonOffsetFactor: 2,
+        polygonOffsetUnits: 2
       });
 
       starGroup.add(new THREE.Mesh(upperGeo, metallicStarMat));
 
       const upperEdges = new THREE.EdgesGeometry(upperGeo, 25);
-      const edgeMat = new THREE.LineBasicMaterial({ color: 0xe4e4e7, transparent: true, opacity: 0.45 });
-      starGroup.add(new THREE.LineSegments(upperEdges, edgeMat));
+      const edgeMat = new THREE.LineBasicMaterial({
+        color: 0xe4e4e7,
+        transparent: true,
+        opacity: 0.45,
+        depthWrite: false
+      });
+      const edgeLines = new THREE.LineSegments(upperEdges, edgeMat);
+      edgeLines.renderOrder = 1;
+      starGroup.add(edgeLines);
 
       const ambientLight = new THREE.AmbientLight(0xd4d4d8, 0.45);
       scene.add(ambientLight);
