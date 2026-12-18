@@ -290,14 +290,14 @@
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_35%_22%_at_62%_36%,rgba(148,163,184,0.08)_0%,transparent_65%)]"></div>
     </div>
 
-    <div id="canvas-wrapper" class="absolute inset-0 z-[5] cursor-grab active:cursor-grabbing">
+    <div id="canvas-wrapper" class="absolute left-0 right-0 top-16 h-[44svh] z-[5] cursor-grab active:cursor-grabbing sm:inset-0 sm:h-auto">
       <canvas id="emblem-canvas" class="w-full h-full block"></canvas>
     </div>
 
     <div class="hero-glow absolute inset-0 pointer-events-none z-10"></div>
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_26%,rgba(5,6,8,0.88)_95%)] pointer-events-none z-10"></div>
 
-    <div class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 pt-28 sm:pt-56 md:pt-64 flex flex-col lg:flex-row lg:items-end justify-between gap-8 pointer-events-none">
+    <div class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 pt-[50svh] sm:pt-56 md:pt-64 flex flex-col lg:flex-row lg:items-end justify-between gap-8 pointer-events-none">
       <div class="max-w-2xl pointer-events-auto">
         <div class="inline-flex items-center gap-2.5 bg-white/[0.06] border border-white/15 px-4 py-2 rounded-full mb-6">
           <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
@@ -1106,7 +1106,8 @@
       scene.fog = new THREE.FogExp2(0x050608, 0.024);
 
       camera = new THREE.PerspectiveCamera(42, wrapper.clientWidth / wrapper.clientHeight, 0.1, 140);
-      camera.position.set(0, -0.2, 8.2);
+      const isNarrow = wrapper.clientWidth < 640;
+      camera.position.set(0, isNarrow ? 0 : -0.2, isNarrow ? 8.6 : 8.2);
 
       renderer = new THREE.WebGLRenderer({
         canvas,
@@ -1134,13 +1135,13 @@
       upperStarShape.quadraticCurveTo(-0.14, 0.45, 0, 2.35);
 
       const extrudeSettings = {
-        steps: 2,
+        steps: IS_COARSE ? 1 : 2,
         depth: 0.22,
         bevelEnabled: true,
         bevelThickness: 0.09,
         bevelSize: 0.06,
         bevelOffset: 0,
-        bevelSegments: IS_COARSE ? 2 : 4
+        bevelSegments: IS_COARSE ? 1 : 4
       };
 
       const upperGeo = new THREE.ExtrudeGeometry(upperStarShape, extrudeSettings);
@@ -1210,6 +1211,9 @@
           const w = wrapper.clientWidth, h = wrapper.clientHeight;
           if (!w || !h) return;
           camera.aspect = w / h;
+          const narrow = w < 640;
+          camera.position.y = narrow ? 0 : -0.2;
+          camera.position.z = narrow ? 8.6 : 8.2;
           camera.updateProjectionMatrix();
           renderer.setSize(w, h);
         });
@@ -1230,7 +1234,7 @@
       if (document.hidden || !heroInView) return;
 
       const ts = now || performance.now();
-      if (IS_COARSE && ts - last3DFrame < 32) return; // ~30 fps sur téléphone
+      if (IS_COARSE && ts - last3DFrame < 40) return; // ~25 fps sur téléphone
       last3DFrame = ts;
 
       const elapsed = (Date.now() - startTime) / 1000;
