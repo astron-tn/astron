@@ -1058,6 +1058,7 @@
       renderer.toneMappingExposure = 1.45;
 
       starGroup = new THREE.Group();
+      starGroup.scale.setScalar(1.15);
       scene.add(starGroup);
 
       const upperStarShape = new THREE.Shape();
@@ -1087,24 +1088,10 @@
       const metallicStarMat = new THREE.MeshStandardMaterial({
         color: 0x262930,
         metalness: 0.95,
-        roughness: 0.18,
-        polygonOffset: true,
-        polygonOffsetFactor: 2,
-        polygonOffsetUnits: 2
+        roughness: 0.18
       });
 
       starGroup.add(new THREE.Mesh(upperGeo, metallicStarMat));
-
-      const upperEdges = new THREE.EdgesGeometry(upperGeo, 25);
-      const edgeMat = new THREE.LineBasicMaterial({
-        color: 0xe4e4e7,
-        transparent: true,
-        opacity: 0.45,
-        depthWrite: false
-      });
-      const edgeLines = new THREE.LineSegments(upperEdges, edgeMat);
-      edgeLines.renderOrder = 1;
-      starGroup.add(edgeLines);
 
       const ambientLight = new THREE.AmbientLight(0xd4d4d8, 0.45);
       scene.add(ambientLight);
