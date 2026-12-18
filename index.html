@@ -1117,7 +1117,7 @@
         color: 0x2e323b,
         metalness: 1.0,
         roughness: 0.12,
-        envMapIntensity: 1.2,
+        envMapIntensity: 1.2
       });
 
       starGroup.add(new THREE.Mesh(upperGeo, metallicStarMat));
@@ -1210,12 +1210,16 @@
 
       const elapsed = (Date.now() - startTime) / 1000;
 
-      if (!isDragging) targetRotation.y += 0.0055;
+      if (!isDragging) {
+        targetRotation.y += 0.0075;
+        targetRotation.x = 0.1 + Math.sin(elapsed * 0.9) * 0.08;
+      }
       starGroup.rotation.y += (targetRotation.y - starGroup.rotation.y) * 0.08;
       starGroup.rotation.x += (targetRotation.x - starGroup.rotation.x) * 0.08;
+      starGroup.rotation.z = Math.sin(elapsed * 0.7) * 0.05;
       starGroup.position.y = Math.sin(elapsed * 1.5) * 0.14;
 
-      if (rimLight1) rimLight1.intensity = 3.8 + Math.sin(elapsed * 2.2) * 0.7;
+      if (rimLight1) rimLight1.intensity = 4.2 + Math.sin(elapsed * 2.2) * 0.8;
 
       renderer.render(scene, camera);
     }
