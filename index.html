@@ -291,7 +291,8 @@
     </div>
 
     <div id="canvas-wrapper" class="absolute left-0 right-0 top-16 h-[44svh] z-[5] cursor-grab active:cursor-grabbing sm:inset-0 sm:h-auto">
-      <canvas id="emblem-canvas" class="w-full h-full block"></canvas>
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_52%_52%_at_50%_50%,rgba(228,228,231,0.10)_0%,rgba(148,163,184,0.04)_45%,transparent_72%)]"></div>
+      <canvas id="emblem-canvas" class="relative w-full h-full block"></canvas>
     </div>
 
     <div class="hero-glow absolute inset-0 pointer-events-none z-10"></div>
@@ -303,7 +304,7 @@
           <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
           <span class="font-grotesk text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-zinc-200">DROP 01 • ORBITAL ATHLETIC WEAR</span>
         </div>
-        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight leading-[0.92] chrome-text mb-6">
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-7xl font-extrabold uppercase tracking-tight leading-[0.95] chrome-text mb-6">
           FORGED IN OBSIDIAN.
         </h1>
         <p class="text-zinc-300/95 text-sm sm:text-base max-w-xl leading-relaxed mb-8 font-normal">
@@ -386,7 +387,7 @@
       <div class="lg:col-span-6 space-y-6">
         <div>
           <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">STUDIO LOOKBOOK INTERACTIF</span>
-          <h2 id="stage-title" class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-white mt-2 leading-tight">
+          <h2 id="stage-title" class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-2 leading-tight">
             ASTRON Obsidian Compression Tee
           </h2>
         </div>
@@ -431,7 +432,7 @@
   <section id="collection" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
     <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
       <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">CATALOGUE EXCLUSIF • PIÈCE UNIQUE</span>
-      <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-white mt-2">
+      <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white mt-2">
         LE T-SHIRT ASTRON
       </h2>
       <p class="text-zinc-400 text-sm sm:text-base mt-3">Face et dos. Rien d'autre à ajouter.</p>
@@ -447,7 +448,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
       <div class="text-center max-w-3xl mx-auto">
         <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">LABORATOIRE TEXTILE</span>
-        <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-white mt-2">
+        <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white mt-2">
           INGÉNIERIE DE COMPRESSION
         </h2>
         <p class="text-zinc-400 text-sm sm:text-base mt-4 leading-relaxed">
@@ -496,7 +497,7 @@
 
         <div class="lg:col-span-5 space-y-6">
           <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">RECOMMANDATION PERSONNALISÉE</span>
-          <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase text-white leading-tight">
+          <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase text-white leading-tight">
             CALCUL DE TAILLE
           </h2>
           <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
@@ -523,7 +524,7 @@
           <div class="obsidian-card p-5 sm:p-10 rounded-3xl space-y-8">
             <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-5">
               <div>
-                <h3 class="font-display text-2xl font-bold uppercase text-white">Guide des Tailles</h3>
+                <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Guide des Tailles</h3>
                 <p class="text-zinc-400 text-xs mt-0.5">Calibrage basé sur l'anatomie athlétique</p>
               </div>
               <span class="bg-white/10 text-white text-[10px] font-grotesk uppercase tracking-widest px-3 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
@@ -586,7 +587,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
       <div class="text-center max-w-2xl mx-auto">
         <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">AVIS VERIFIÉS</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-white mt-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-2">
           RETOURS DES ATHLÈTES
         </h2>
       </div>
@@ -627,7 +628,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       <div class="text-center">
         <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">FOIRE AUX QUESTIONS</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-white mt-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-2">
           QUESTIONS FRÉQUENTES
         </h2>
       </div>
@@ -647,7 +648,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
             <span class="font-grotesk text-emerald-400 text-xs uppercase tracking-[0.26em] font-semibold">PANNEAU DE CONTRÔLE ADMIN</span>
           </div>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-white mt-1">
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-1">
             GESTION DES COMMANDES (TUNISIE COD)
           </h2>
         </div>
@@ -706,7 +707,7 @@
   <!-- NEWSLETTER -->
   <section class="cv-auto relative z-10 border-t border-white/[0.06] bg-carbon/60 py-14 sm:py-16">
     <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
-      <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">REJOIGNEZ L'ORBITE ASTRON</h3>
+      <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">REJOIGNEZ L'ORBITE ASTRON</h3>
       <p class="text-zinc-400 text-xs sm:text-sm">Inscrivez-vous pour recevoir un code promo exclusif de 10% sur votre première commande.</p>
       <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
         <input type="email" id="newsletter-email" required placeholder="Votre adresse email..." class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-xs text-white outline-none focus:border-white/40" />
@@ -1107,7 +1108,7 @@
 
       camera = new THREE.PerspectiveCamera(42, wrapper.clientWidth / wrapper.clientHeight, 0.1, 140);
       const isNarrow = wrapper.clientWidth < 640;
-      camera.position.set(0, isNarrow ? 0 : -0.2, isNarrow ? 8.6 : 8.2);
+      camera.position.set(0, isNarrow ? 0 : -0.2, isNarrow ? 8.0 : 8.2);
 
       renderer = new THREE.WebGLRenderer({
         canvas,
@@ -1118,7 +1119,7 @@
       renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_COARSE ? 1 : 1.5));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.45;
+      renderer.toneMappingExposure = 1.55;
 
       starGroup = new THREE.Group();
       scene.add(starGroup);
@@ -1135,28 +1136,29 @@
       upperStarShape.quadraticCurveTo(-0.14, 0.45, 0, 2.35);
 
       const extrudeSettings = {
-        steps: IS_COARSE ? 1 : 2,
+        steps: 2,
         depth: 0.22,
         bevelEnabled: true,
         bevelThickness: 0.09,
         bevelSize: 0.06,
         bevelOffset: 0,
-        bevelSegments: IS_COARSE ? 1 : 4
+        bevelSegments: IS_COARSE ? 3 : 6
       };
 
       const upperGeo = new THREE.ExtrudeGeometry(upperStarShape, extrudeSettings);
       upperGeo.translate(0, 0.55, -0.11);
 
       const metallicStarMat = new THREE.MeshStandardMaterial({
-        color: 0x262930,
-        metalness: 0.95,
-        roughness: 0.18,
+        color: 0x2e323b,
+        metalness: 1.0,
+        roughness: 0.12,
+        envMapIntensity: 1.2,
       });
 
       starGroup.add(new THREE.Mesh(upperGeo, metallicStarMat));
 
       const upperEdges = new THREE.EdgesGeometry(upperGeo, 25);
-      const edgeMat = new THREE.LineBasicMaterial({ color: 0xe4e4e7, transparent: true, opacity: 0.45 });
+      const edgeMat = new THREE.LineBasicMaterial({ color: 0xf4f4f5, transparent: true, opacity: 0.6 });
       starGroup.add(new THREE.LineSegments(upperEdges, edgeMat));
 
       const ambientLight = new THREE.AmbientLight(0xd4d4d8, 0.45);
@@ -1173,6 +1175,10 @@
       const rimLight2 = new THREE.PointLight(0x94a3b8, 3.0, 22);
       rimLight2.position.set(4.8, -2.5, 3);
       scene.add(rimLight2);
+
+      const backLight = new THREE.PointLight(0xffffff, 2.6, 24);
+      backLight.position.set(0, 3.2, -4.5);
+      scene.add(backLight);
 
       // Drag Controls (souris + tactile)
       const onDown = (clientX, clientY) => {
@@ -1213,7 +1219,7 @@
           camera.aspect = w / h;
           const narrow = w < 640;
           camera.position.y = narrow ? 0 : -0.2;
-          camera.position.z = narrow ? 8.6 : 8.2;
+          camera.position.z = narrow ? 8.0 : 8.2;
           camera.updateProjectionMatrix();
           renderer.setSize(w, h);
         });
@@ -1234,7 +1240,7 @@
       if (document.hidden || !heroInView) return;
 
       const ts = now || performance.now();
-      if (IS_COARSE && ts - last3DFrame < 40) return; // ~25 fps sur téléphone
+      if (IS_COARSE && ts - last3DFrame < 33) return; // ~30 fps sur téléphone
       last3DFrame = ts;
 
       const elapsed = (Date.now() - startTime) / 1000;
@@ -1374,7 +1380,7 @@
           <div class="p-5 sm:p-8 flex flex-col justify-between gap-6">
             <div class="space-y-4">
               <div class="flex items-start justify-between gap-3">
-                <h3 class="font-display text-2xl font-bold text-white leading-tight">${PRODUCT.name}</h3>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">${PRODUCT.name}</h3>
                 <span class="font-mono font-bold text-xl text-white whitespace-nowrap">${PRODUCT.price} TND</span>
               </div>
               <p class="text-zinc-400 text-sm">${PRODUCT.subtitle}</p>
@@ -1448,7 +1454,7 @@
                decoding="async" class="block w-full h-auto aspect-[4/5] object-cover">
         </div>
         <div class="space-y-4">
-          <h4 class="font-display text-2xl font-bold text-white leading-tight">${PRODUCT.name}</h4>
+          <h4 class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">${PRODUCT.name}</h4>
           <div class="flex flex-wrap items-center gap-2 text-xs font-grotesk">
             <span class="bg-white/10 border border-white/20 px-3 py-1 rounded-lg text-white font-mono">${PRODUCT.gsm}</span>
             <span class="text-zinc-400">${PRODUCT.composition}</span>
