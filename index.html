@@ -48,3 +48,1872 @@
     * { box-sizing: border-box; }
 
     html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      background-color: #050608;
+      color: #f4f4f5;
+      overflow-x: hidden;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    img { max-width: 100%; height: auto; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #050608; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+
+    /* Custom Cursor — desktop avec souris uniquement */
+    #custom-cursor-dot, #custom-cursor-ring { display: none; }
+
+    html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
+
+    html.has-custom-cursor #custom-cursor-dot {
+      display: block;
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background: #ffffff;
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+    }
+    html.has-custom-cursor #custom-cursor-ring {
+      display: block;
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s, height 0.25s, border-color 0.25s, background 0.25s;
+    }
+
+    /* Glassmorphism */
+    .glass-nav {
+      background: rgba(5, 6, 8, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(22, 25, 32, 0.85) 0%, rgba(9, 11, 16, 0.94) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .obsidian-card {
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      background: linear-gradient(160deg, rgba(16, 19, 26, 0.88) 0%, rgba(7, 9, 13, 0.95) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    @media (hover: hover) {
+      .obsidian-card:hover {
+        border-color: rgba(255, 255, 255, 0.24);
+        box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.9), 0 0 36px -12px rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    .chrome-text {
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 45%, #71717a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-glow {
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.07) 0%, rgba(5, 6, 8, 0) 70%);
+    }
+
+    /* Range Slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #161920;
+      border-radius: 999px;
+      height: 6px;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Audio Equalizer Bars */
+    .eq-bar {
+      width: 3px;
+      background-color: #ffffff;
+      border-radius: 999px;
+      transition: height 0.1s ease;
+    }
+
+    .fade-img { transition: opacity 0.2s ease; }
+
+    /* Ancrages sous le header fixe */
+    section[id] { scroll-margin-top: 4.75rem; }
+
+    /* Performance mobile : pas de flou coûteux, sections hors écran différées */
+    .cv-auto {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 720px;
+    }
+
+    @media (max-width: 768px) {
+      *, *::before, *::after {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+    }
+    @media (max-width: 640px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .animate-pulse { animation: none !important; }
+      .fade-img { transition: none; }
+    }
+
+    /* Print styles for Invoice */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-invoice, #printable-invoice * { visibility: visible; }
+      #printable-invoice {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        color: #000 !important;
+        background: #fff !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-white selection:text-obsidian relative">
+
+  <!-- CUSTOM CURSOR (desktop uniquement) -->
+  <div id="custom-cursor-dot"></div>
+  <div id="custom-cursor-ring"></div>
+
+  <!-- CHAMP D'ÉTOILES GLOBAL — 500 étoiles exactement -->
+  <div id="global-starfield-wrap" class="fixed inset-0 z-0 pointer-events-none">
+    <canvas id="global-starfield-canvas" class="w-full h-full block"></canvas>
+  </div>
+
+  <!-- AUDIO HUD & SOUND TOGGLE -->
+  <div class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 flex items-center gap-3 bg-carbon/90 sm:backdrop-blur-xl border border-white/10 px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl shadow-2xl">
+    <button type="button" id="audio-toggle-btn" onclick="toggleAudioEngine()" class="flex items-center gap-3 text-xs font-grotesk uppercase tracking-wider text-zinc-300 hover:text-white transition">
+      <div id="eq-container" class="flex items-end gap-1 h-4 w-4">
+        <div class="eq-bar h-1" id="eq1"></div>
+        <div class="eq-bar h-3" id="eq2"></div>
+        <div class="eq-bar h-2" id="eq3"></div>
+      </div>
+      <span id="audio-status-label">SOUND: OFF</span>
+    </button>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-box" class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+    <div class="bg-carbon/95 border border-zinc-700/80 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse flex-shrink-0"></span>
+      <span id="toast-msg" class="text-xs sm:text-sm font-medium tracking-wide">Produit ajouté au panier</span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group" onclick="playUiClickSound()">
+        <svg class="w-7 h-9 sm:w-8 sm:h-10 text-white transition-transform duration-300 group-hover:scale-110" viewBox="0 0 60 110" fill="none">
+          <path d="M30 4 C31 24, 33 27, 54 29 C33 31, 31 34, 30 66 C29 34, 27 31, 6 29 C27 27, 29 24, 30 4 Z" fill="url(#navStarGrad)"/>
+          <path d="M30 70 C31 76, 33 78, 35 79 C32 80, 31 85, 30 106 C29 85, 28 80, 25 79 C27 78, 29 76, 30 70 Z" fill="url(#navStarGrad)"/>
+          <defs>
+            <linearGradient id="navStarGrad" x1="0" y1="0" x2="60" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#a1a1aa"/>
+              <stop offset="100%" stop-color="#52525b"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-xl sm:text-2xl tracking-[0.24em] text-white leading-none">ASTRON</span>
+          <span class="text-[8px] sm:text-[9px] font-grotesk tracking-[0.3em] text-zinc-400 uppercase mt-0.5">OBSIDIAN ATHLETICS</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs font-grotesk uppercase tracking-[0.22em] text-zinc-400">
+        <a href="#collection" onclick="playUiClickSound()" class="hover:text-white transition">Le Tee</a>
+        <a href="#tech-lab" onclick="playUiClickSound()" class="hover:text-white transition">Tech Lab</a>
+        <a href="#size-finder" onclick="playUiClickSound()" class="hover:text-white transition">Guide des Tailles</a>
+        <a href="#faq-section" onclick="playUiClickSound()" class="hover:text-white transition">FAQ</a>
+        <button type="button" onclick="toggleAdminConsole(); playUiClickSound();" class="hover:text-emerald-400 transition text-zinc-500 flex items-center gap-1.5 font-bold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Console COD
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleCart(true); playUiClickSound();" class="relative flex items-center gap-2.5 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-white/25 px-3.5 sm:px-4 py-2.5 rounded-xl transition cursor-pointer">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="text-xs font-grotesk uppercase tracking-widest font-semibold hidden sm:inline">Panier</span>
+          <span id="cart-badge" class="bg-white text-obsidian text-xs font-bold px-2 py-0.5 rounded-full font-mono">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION: EMBLÈME 3D & NÉBULEUSE CSS -->
+  <section id="reel" class="relative z-10 min-h-[100svh] pt-16 sm:pt-20 flex flex-col justify-end overflow-hidden border-b border-white/[0.06]">
+    <div class="absolute inset-0 z-0 pointer-events-none opacity-70">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_42%_at_50%_44%,rgba(228,228,231,0.10)_0%,rgba(161,161,170,0.04)_38%,transparent_70%)]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_35%_22%_at_62%_36%,rgba(148,163,184,0.08)_0%,transparent_65%)]"></div>
+    </div>
+
+    <div id="canvas-wrapper" class="absolute left-0 right-0 top-16 h-[44svh] z-[5] cursor-grab active:cursor-grabbing sm:inset-0 sm:h-auto">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_52%_52%_at_50%_50%,rgba(228,228,231,0.10)_0%,rgba(148,163,184,0.04)_45%,transparent_72%)]"></div>
+      <canvas id="emblem-canvas" class="relative w-full h-full block"></canvas>
+    </div>
+
+    <div class="hero-glow absolute inset-0 pointer-events-none z-10"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_26%,rgba(5,6,8,0.88)_95%)] pointer-events-none z-10"></div>
+
+    <div class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14 pt-[50svh] sm:pt-56 md:pt-64 flex flex-col lg:flex-row lg:items-end justify-between gap-8 pointer-events-none">
+      <div class="max-w-2xl pointer-events-auto">
+        <div class="inline-flex items-center gap-2.5 bg-white/[0.06] border border-white/15 px-4 py-2 rounded-full mb-6">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          <span class="font-grotesk text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-zinc-200">DROP 01 • ORBITAL ATHLETIC WEAR</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-7xl font-extrabold uppercase tracking-tight leading-[0.95] chrome-text mb-6">
+          FORGED IN OBSIDIAN.
+        </h1>
+        <p class="text-zinc-300/95 text-sm sm:text-base max-w-xl leading-relaxed mb-8 font-normal">
+          L'ASTRON Tee : compression seconde peau 250 GSM, coupe athlétique et dos uni. Une seule pièce, usinée dans les moindres détails pour la performance ultime.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#collection" onclick="playUiClickSound()" class="bg-white hover:bg-zinc-200 text-obsidian font-grotesk font-bold text-xs sm:text-sm uppercase tracking-[0.2em] px-8 py-4 rounded-xl transition shadow-xl shadow-white/10 hover:scale-[1.02] active:scale-[0.98]">
+            Découvrir le Tee
+          </a>
+          <a href="#size-finder" onclick="playUiClickSound()" class="bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 font-grotesk font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] px-7 py-4 rounded-xl transition hover:scale-[1.02] active:scale-[0.98]">
+            Guide des Tailles
+          </a>
+        </div>
+      </div>
+
+      <div class="pointer-events-auto bg-black/70 sm:backdrop-blur-xl border border-white/10 p-4 rounded-2xl flex items-center gap-4 self-start lg:self-end">
+        <div class="flex flex-col">
+          <span class="text-[9px] font-grotesk uppercase tracking-widest text-zinc-500">REFLET METAL 3D</span>
+          <span id="vibe-label" class="text-xs font-grotesk uppercase tracking-[0.2em] text-zinc-200 font-bold">TITANIUM CHROME</span>
+        </div>
+        <button type="button" onclick="toggleVibe(); playUiClickSound();" class="bg-white/10 hover:bg-white/20 text-white text-[11px] font-grotesk uppercase tracking-wider py-2.5 px-4 rounded-xl border border-white/15 transition cursor-pointer">
+          Changer Shader
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND TRUST BAR -->
+  <section class="relative z-10 border-b border-white/[0.06] bg-carbon/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-6 text-xs">
+      <div class="flex items-center gap-3.5">
+        <span class="w-9 h-9 flex-shrink-0 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-white font-grotesk font-bold text-sm">01</span>
+        <div>
+          <div class="text-white font-semibold">Livraison Express Tunisie</div>
+          <div class="text-zinc-400 text-[11px]">24 à 48h sur les 24 Gouvernorats</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3.5">
+        <span class="w-9 h-9 flex-shrink-0 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-white font-grotesk font-bold text-sm">02</span>
+        <div>
+          <div class="text-white font-semibold">Paiement à la Livraison</div>
+          <div class="text-zinc-400 text-[11px]">Cash On Delivery (COD) sécurisé</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3.5">
+        <span class="w-9 h-9 flex-shrink-0 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-white font-grotesk font-bold text-sm">03</span>
+        <div>
+          <div class="text-white font-semibold">Textile Haute Densité</div>
+          <div class="text-zinc-400 text-[11px]">Tactel 250 GSM certifié pro</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3.5">
+        <span class="w-9 h-9 flex-shrink-0 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-white font-grotesk font-bold text-sm">04</span>
+        <div>
+          <div class="text-white font-semibold">Livraison Offerte</div>
+          <div class="text-zinc-400 text-[11px]">Dès 150 TND d'achats</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT CATALOG — UN SEUL PRODUIT, DEUX VISUELS -->
+  <section id="collection" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+      <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">CATALOGUE EXCLUSIF • PIÈCE UNIQUE</span>
+      <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white mt-2">
+        LE T-SHIRT ASTRON
+      </h2>
+      <p class="text-zinc-400 text-sm sm:text-base mt-3">Face et dos. Rien d'autre à ajouter.</p>
+    </div>
+
+    <div id="product-mount">
+      <!-- Rendu par JS -->
+    </div>
+  </section>
+
+  <!-- TEXTILE SCIENCE LAB -->
+  <section id="tech-lab" class="cv-auto relative z-10 border-t border-white/[0.06] bg-carbon/40 py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">LABORATOIRE TEXTILE</span>
+        <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white mt-2">
+          INGÉNIERIE DE COMPRESSION
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-4 leading-relaxed">
+          Chaque fibre de l'ASTRON Tee est calibrée en grammage GSM pour optimiser le retour veineux, la thermorégulation et la durabilité sous contrainte athlétique extrême.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="glass-card p-7 sm:p-8 rounded-3xl relative overflow-hidden">
+          <div class="text-4xl font-display font-extrabold text-white mb-2">250 GSM</div>
+          <h3 class="text-lg font-bold text-zinc-200 mb-2">Tactel Vectoriel Seconde Peau</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-6">Maintien musculaire continu à haute pression. Réduit les micro-traumatismes musculaires lors des mouvements explosifs.</p>
+          <div class="w-full bg-obsidian rounded-full h-2 overflow-hidden border border-white/10">
+            <div class="bg-white h-full w-[85%] rounded-full"></div>
+          </div>
+          <span class="text-[10px] font-grotesk text-zinc-400 uppercase tracking-widest mt-2 block">Niveau de Compression : 85%</span>
+        </div>
+
+        <div class="glass-card p-7 sm:p-8 rounded-3xl relative overflow-hidden">
+          <div class="text-3xl sm:text-4xl font-display font-extrabold text-white mb-2">78 / 22</div>
+          <h3 class="text-lg font-bold text-zinc-200 mb-2">Nylon Tactel & Élasthanne</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-6">Tissu stretch à séchage rapide qui conserve sa forme et son élasticité après plus de 500 cycles de lavage.</p>
+          <div class="w-full bg-obsidian rounded-full h-2 overflow-hidden border border-white/10">
+            <div class="bg-white h-full w-[92%] rounded-full"></div>
+          </div>
+          <span class="text-[10px] font-grotesk text-zinc-400 uppercase tracking-widest mt-2 block">Élasticité & Reprise : 92%</span>
+        </div>
+
+        <div class="glass-card p-7 sm:p-8 rounded-3xl relative overflow-hidden">
+          <div class="text-4xl font-display font-extrabold text-white mb-2">FLATLOCK</div>
+          <h3 class="text-lg font-bold text-zinc-200 mb-2">Coutures Plates & Finitions Premium</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-6">Coutures plates anti-frottement et finitions imprimées en haute définition pour une tenue irréprochable.</p>
+          <div class="w-full bg-obsidian rounded-full h-2 overflow-hidden border border-white/10">
+            <div class="bg-white h-full w-[98%] rounded-full"></div>
+          </div>
+          <span class="text-[10px] font-grotesk text-zinc-400 uppercase tracking-widest mt-2 block">Durabilité & Tenue : 98%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE DES TAILLES -->
+  <section id="size-finder" class="cv-auto relative z-10 border-t border-white/[0.06] bg-obsidian py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <div class="lg:col-span-5 space-y-6">
+          <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">RECOMMANDATION PERSONNALISÉE</span>
+          <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase text-white leading-tight">
+            CALCUL DE TAILLE
+          </h2>
+          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+            Notre algorithme combine votre indice de masse corporelle (IMC) et vos préférences de coupe pour calibrer instantanément votre taille idéale sur l'ASTRON Tee.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-white/10 text-white font-mono text-xs flex items-center justify-center font-bold">1</span>
+              <span class="text-xs text-zinc-300">Ajustement anatomique au millimètre près</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-white/10 text-white font-mono text-xs flex items-center justify-center font-bold">2</span>
+              <span class="text-xs text-zinc-300">Prise en compte du drop épaule/taille</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-white/10 text-white font-mono text-xs flex items-center justify-center font-bold">3</span>
+              <span class="text-xs text-zinc-300">Application automatique sur vos futurs achats</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="obsidian-card p-5 sm:p-10 rounded-3xl space-y-8">
+            <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-5">
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Guide des Tailles</h3>
+                <p class="text-zinc-400 text-xs mt-0.5">Calibrage basé sur l'anatomie athlétique</p>
+              </div>
+              <span class="bg-white/10 text-white text-[10px] font-grotesk uppercase tracking-widest px-3 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
+                Algorithme V2.8
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-grotesk uppercase tracking-wider">
+                <label class="text-zinc-400" for="calc-height-slider">Taille de l'athlète</label>
+                <span id="slider-height-val" class="text-white font-bold font-mono">178 cm</span>
+              </div>
+              <input type="range" id="calc-height-slider" min="140" max="215" value="178" oninput="updateHeightSlider(this.value)" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-grotesk uppercase tracking-wider">
+                <label class="text-zinc-400" for="calc-weight-slider">Poids de l'athlète</label>
+                <span id="slider-weight-val" class="text-white font-bold font-mono">78 kg</span>
+              </div>
+              <input type="range" id="calc-weight-slider" min="40" max="140" value="78" oninput="updateWeightSlider(this.value)" class="w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-grotesk uppercase tracking-wider text-zinc-400 mb-3">Style de Coupe Souhaité</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" id="fit-pro" onclick="setFitPref('pro'); playUiClickSound();"
+                  class="fit-pref-btn bg-white/15 border border-white/40 text-white text-xs font-grotesk uppercase tracking-wider py-3.5 px-3 rounded-xl font-bold transition cursor-pointer">
+                  Pro Compression (Seconde Peau)
+                </button>
+                <button type="button" id="fit-comfort" onclick="setFitPref('comfort'); playUiClickSound();"
+                  class="fit-pref-btn bg-obsidian border border-white/10 text-zinc-400 hover:text-white text-xs font-grotesk uppercase tracking-wider py-3.5 px-3 rounded-xl font-bold transition cursor-pointer">
+                  Décontracté Comfort (+1 Size)
+                </button>
+              </div>
+            </div>
+
+            <button type="button" onclick="calculateSize(); playUiClickSound();" class="w-full bg-white hover:bg-zinc-200 text-obsidian font-grotesk font-bold text-xs uppercase tracking-[0.2em] py-4 rounded-xl transition cursor-pointer shadow-xl hover:scale-[1.01]">
+              Calculer Ma Taille Recommandée
+            </button>
+
+            <div id="size-result" class="hidden bg-carbon/90 border border-white/15 rounded-2xl p-5 flex items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-zinc-400 block font-grotesk uppercase tracking-wider">Recommandation ASTRON :</span>
+                <span id="rec-size-note" class="text-xs text-zinc-200 mt-1 block leading-relaxed">Coupe optimisée pour vos mensurations.</span>
+              </div>
+              <div id="rec-size-badge" class="font-display text-4xl font-extrabold text-white bg-white/10 border border-white/30 px-6 py-2.5 rounded-2xl">
+                L
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER REVIEWS & TESTIMONIALS -->
+  <section class="cv-auto relative z-10 border-t border-white/[0.06] bg-carbon/40 py-20 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">AVIS VERIFIÉS</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-2">
+          RETOURS DES ATHLÈTES
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="obsidian-card p-7 sm:p-8 rounded-3xl space-y-4">
+          <div class="flex items-center gap-1 text-white text-sm">★★★★★</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">"Le tissu 250 GSM de l'ASTRON Tee est incroyable. Les finitions sont encore plus nettes en vrai et le maintien est parfait pendant mes séances de powerlifting à Tunis."</p>
+          <div class="pt-2 border-t border-white/10 flex justify-between items-center text-xs gap-2">
+            <span class="font-bold text-white">Karim B.</span>
+            <span class="text-emerald-400 text-[10px] font-mono whitespace-nowrap">✓ Acheteur Vérifié (Tunis)</span>
+          </div>
+        </div>
+
+        <div class="obsidian-card p-7 sm:p-8 rounded-3xl space-y-4">
+          <div class="flex items-center gap-1 text-white text-sm">★★★★★</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">"Commande reçue en 24h à Sousse. La livraison COD était ultra rapide et les finitions du tee dépassent mes attentes."</p>
+          <div class="pt-2 border-t border-white/10 flex justify-between items-center text-xs gap-2">
+            <span class="font-bold text-white">Mehdi S.</span>
+            <span class="text-emerald-400 text-[10px] font-mono whitespace-nowrap">✓ Acheteur Vérifié (Sousse)</span>
+          </div>
+        </div>
+
+        <div class="obsidian-card p-7 sm:p-8 rounded-3xl space-y-4">
+          <div class="flex items-center gap-1 text-white text-sm">★★★★★</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">"Le Guide des Tailles a recommandé L pour 1m82 / 82kg et c'est exactement la taille idéale pour une coupe seconde peau. Bravo pour cette plateforme !"</p>
+          <div class="pt-2 border-t border-white/10 flex justify-between items-center text-xs gap-2">
+            <span class="font-bold text-white">Sami K.</span>
+            <span class="text-emerald-400 text-[10px] font-mono whitespace-nowrap">✓ Acheteur Vérifié (Sfax)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq-section" class="cv-auto relative z-10 border-t border-white/[0.06] bg-obsidian py-20 sm:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="text-center">
+        <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">FOIRE AUX QUESTIONS</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-2">
+          QUESTIONS FRÉQUENTES
+        </h2>
+      </div>
+
+      <div class="space-y-4" id="faq-container">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD -->
+  <section id="admin-console" class="cv-auto relative z-10 border-t border-white/[0.06] bg-carbon/80 py-20 hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-6">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="font-grotesk text-emerald-400 text-xs uppercase tracking-[0.26em] font-semibold">PANNEAU DE CONTRÔLE ADMIN</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-1">
+            GESTION DES COMMANDES (TUNISIE COD)
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="bg-obsidian border border-white/10 px-4 py-2.5 rounded-xl flex items-center gap-3">
+            <span class="text-xs text-zinc-400">Total Chiffre d'Affaires:</span>
+            <span id="admin-total-revenue" class="font-mono font-bold text-emerald-400 text-sm">0 TND</span>
+          </div>
+          <div class="bg-obsidian border border-white/10 px-4 py-2.5 rounded-xl flex items-center gap-3">
+            <span class="text-xs text-zinc-400">Commandes:</span>
+            <span id="admin-total-count" class="font-mono font-bold text-white text-sm">0</span>
+          </div>
+          <button type="button" onclick="exportOrdersToCSV()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-grotesk uppercase tracking-wider px-4 py-2.5 rounded-xl border border-white/15 transition cursor-pointer">
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="w-full sm:w-72">
+          <input type="text" id="admin-search-input" oninput="filterAdminOrders()" placeholder="Rechercher nom, réf ou tel..."
+            class="w-full bg-obsidian border border-white/10 focus:border-white/30 rounded-xl px-4 py-2.5 text-xs text-white outline-none" />
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+          <button type="button" data-status="ALL" onclick="filterAdminStatus('ALL')" class="admin-status-btn bg-white text-obsidian text-xs font-grotesk font-bold px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">Toutes</button>
+          <button type="button" data-status="PENDING" onclick="filterAdminStatus('PENDING')" class="admin-status-btn bg-obsidian border border-white/10 text-zinc-400 text-xs font-grotesk font-bold px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">En Attente</button>
+          <button type="button" data-status="CONFIRMED" onclick="filterAdminStatus('CONFIRMED')" class="admin-status-btn bg-obsidian border border-white/10 text-zinc-400 text-xs font-grotesk font-bold px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">Confirmées</button>
+          <button type="button" data-status="SHIPPED" onclick="filterAdminStatus('SHIPPED')" class="admin-status-btn bg-obsidian border border-white/10 text-zinc-400 text-xs font-grotesk font-bold px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap">Expédiées</button>
+        </div>
+      </div>
+
+      <div class="obsidian-card rounded-2xl overflow-hidden border border-white/10">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-obsidian text-zinc-400 uppercase font-grotesk tracking-wider border-b border-white/10">
+              <tr>
+                <th class="px-5 py-4">Réf Commande</th>
+                <th class="px-5 py-4">Client & Tél</th>
+                <th class="px-5 py-4">Gouvernorat</th>
+                <th class="px-5 py-4">Articles</th>
+                <th class="px-5 py-4">Total COD</th>
+                <th class="px-5 py-4">Statut</th>
+                <th class="px-5 py-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody" class="divide-y divide-white/5 text-zinc-300">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="cv-auto relative z-10 border-t border-white/[0.06] bg-carbon/60 py-14 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+      <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">REJOIGNEZ L'ORBITE ASTRON</h3>
+      <p class="text-zinc-400 text-xs sm:text-sm">Inscrivez-vous pour recevoir un code promo exclusif de 10% sur votre première commande.</p>
+      <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
+        <input type="email" id="newsletter-email" required placeholder="Votre adresse email..." class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-xs text-white outline-none focus:border-white/40" />
+        <button type="submit" class="w-full sm:w-auto bg-white hover:bg-zinc-200 text-obsidian font-grotesk font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-xl transition cursor-pointer whitespace-nowrap">
+          S'inscrire
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="cv-auto relative z-10 border-t border-white/[0.06] bg-obsidian py-12 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+      <div class="flex items-center gap-4">
+        <svg class="w-7 h-9 text-white flex-shrink-0" viewBox="0 0 60 110" fill="none">
+          <path d="M30 4 C31 24, 33 27, 54 29 C33 31, 31 34, 30 66 C29 34, 27 31, 6 29 C27 27, 29 24, 30 4 Z" fill="#ffffff"/>
+        </svg>
+        <div>
+          <span class="font-display font-extrabold text-xl tracking-[0.24em] text-white block">ASTRON</span>
+          <span class="text-zinc-500 text-[11px]">Tunisia Performance Division • Orbital Athletic Wear</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs font-grotesk uppercase tracking-widest text-zinc-400">
+        <a href="#collection" class="hover:text-white transition">Le Tee</a>
+        <a href="#size-finder" class="hover:text-white transition">Guide des Tailles</a>
+        <button type="button" onclick="toggleAdminConsole()" class="hover:text-white transition">Console COD</button>
+      </div>
+
+      <p class="text-zinc-500 text-xs text-center md:text-right">
+        &copy; 2026 ASTRON ATHLETICS. Tous droits réservés. Paiement Cash à la livraison sur toute la Tunisie.
+      </p>
+    </div>
+  </footer>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quickview-modal" onclick="if(event.target===this) closeQuickView()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 sm:backdrop-blur-md">
+    <div class="obsidian-card max-w-2xl w-full max-h-[92svh] overflow-y-auto rounded-3xl shadow-2xl border border-white/20">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10 bg-obsidian sticky top-0 z-10">
+        <span class="font-grotesk text-xs uppercase tracking-[0.22em] text-zinc-300 font-bold">DÉTAILS TECHNIQUES DU PRODUIT</span>
+        <button type="button" onclick="closeQuickView()" aria-label="Fermer" class="text-zinc-400 hover:text-white text-2xl leading-none cursor-pointer px-1">&times;</button>
+      </div>
+      <div id="quickview-content" class="p-5 sm:p-8 grid grid-cols-1 gap-6 items-center">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CART & COD CHECKOUT DRAWER -->
+  <div id="cart-drawer" onclick="if(event.target===this) toggleCart(false)" class="fixed inset-0 z-50 hidden justify-end bg-black/80 sm:backdrop-blur-sm">
+    <div class="bg-carbon w-full max-w-md h-full border-l border-white/10 flex flex-col justify-between overflow-y-auto">
+
+      <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between sticky top-0 bg-carbon z-10">
+        <div>
+          <h3 class="font-display text-xl font-bold uppercase text-white">Votre Panier</h3>
+          <p id="free-shipping-bar" class="text-xs text-zinc-400 mt-0.5">Livraison gratuite dès 150 TND</p>
+        </div>
+        <button type="button" onclick="toggleCart(false)" aria-label="Fermer le panier" class="w-9 h-9 rounded-xl bg-steel text-zinc-300 hover:text-white flex items-center justify-center text-xl cursor-pointer">&times;</button>
+      </div>
+
+      <div id="cart-items-container" class="p-5 sm:p-6 flex-1 space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div id="order-receipt" class="hidden p-6 m-5 sm:m-6 bg-obsidian border border-emerald-500/40 rounded-2xl space-y-4">
+        <div id="printable-invoice" class="space-y-4">
+          <div class="flex items-center gap-3 text-emerald-400">
+            <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <h4 class="font-display font-bold uppercase text-base">Commande Confirmée !</h4>
+          </div>
+          <div id="receipt-details" class="text-xs text-zinc-300 space-y-2 leading-relaxed">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" onclick="window.print()" class="flex-1 bg-white/10 hover:bg-white/20 text-white font-grotesk text-xs uppercase tracking-widest py-3 rounded-xl transition cursor-pointer">
+            Imprimer Facture
+          </button>
+          <button type="button" onclick="resetAfterReceipt()" class="flex-1 bg-white text-obsidian font-grotesk text-xs uppercase font-bold tracking-widest py-3 rounded-xl transition cursor-pointer">
+            Fermer
+          </button>
+        </div>
+      </div>
+
+      <div id="checkout-section" class="p-5 sm:p-6 border-t border-white/10 bg-obsidian/95 space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-zinc-400">
+            <span>Sous-total</span>
+            <span id="cart-subtotal" class="font-mono">0 TND</span>
+          </div>
+          <div class="flex justify-between text-zinc-400">
+            <span>Frais de livraison (Tunisie)</span>
+            <span id="cart-shipping" class="font-mono">7 TND</span>
+          </div>
+          <div class="flex justify-between text-white font-display font-bold text-lg pt-2 border-t border-white/10">
+            <span>Total à payer (COD)</span>
+            <span id="cart-total" class="text-white font-mono">0 TND</span>
+          </div>
+        </div>
+
+        <form id="cod-form" onsubmit="handleCheckout(event)" class="space-y-3 pt-2">
+          <input type="text" id="cust-name" placeholder="Nom & Prénom *" required
+            class="w-full bg-carbon border border-white/10 focus:border-white/40 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+
+          <input type="tel" id="cust-phone" placeholder="Téléphone (8 chiffres, ex: 55123456) *" pattern="[0-9]{8}" maxlength="8" inputmode="numeric" required
+            class="w-full bg-carbon border border-white/10 focus:border-white/40 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+
+          <select id="cust-gov" required
+            class="w-full bg-carbon border border-white/10 focus:border-white/40 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            <option value="">Sélectionner Gouvernorat (24) *</option>
+            <option value="Tunis">Tunis</option>
+            <option value="Ariana">Ariana</option>
+            <option value="Ben Arous">Ben Arous</option>
+            <option value="Manouba">Manouba</option>
+            <option value="Sousse">Sousse</option>
+            <option value="Monastir">Monastir</option>
+            <option value="Mahdia">Mahdia</option>
+            <option value="Sfax">Sfax</option>
+            <option value="Nabeul">Nabeul</option>
+            <option value="Bizerte">Bizerte</option>
+            <option value="Béja">Béja</option>
+            <option value="Jendouba">Jendouba</option>
+            <option value="Kef">Le Kef</option>
+            <option value="Siliana">Siliana</option>
+            <option value="Kairouan">Kairouan</option>
+            <option value="Kasserine">Kasserine</option>
+            <option value="Sidi Bouzid">Sidi Bouzid</option>
+            <option value="Gabès">Gabès</option>
+            <option value="Medenine">Médenine</option>
+            <option value="Tataouine">Tataouine</option>
+            <option value="Gafsa">Gafsa</option>
+            <option value="Tozeur">Tozeur</option>
+            <option value="Kebili">Kébili</option>
+            <option value="Zaghouan">Zaghouan</option>
+          </select>
+
+          <input type="text" id="cust-address" placeholder="Adresse complète (Rue, Ville, Code Postal) *" required
+            class="w-full bg-carbon border border-white/10 focus:border-white/40 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+
+          <button type="submit" id="submit-order-btn" class="w-full bg-white hover:bg-zinc-200 text-obsidian font-grotesk font-bold text-xs uppercase tracking-[0.2em] py-4 rounded-xl transition shadow-lg shadow-white/10 cursor-pointer">
+            Confirmer la Commande (COD)
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- APPLICATION CORE JAVASCRIPT -->
+  <script>
+    /* ==========================================================================
+       GOOGLE SHEETS WEB APP URL
+       ========================================================================== */
+    const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz-HK9ycbWOxzcIS8P7OUDOmA6mb3kElxzMTHfTfYY2TWuxMmEJt28ynPirMy2zYK6y/exec";
+
+    const IS_COARSE = window.matchMedia('(pointer: coarse)').matches;
+    const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ==========================================================================
+       WEB AUDIO API SYNTHESIZER ENGINE
+       ========================================================================== */
+    let audioCtx = null;
+    let isAudioMuted = true;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function toggleAudioEngine() {
+      initAudioContext();
+      isAudioMuted = !isAudioMuted;
+      const label = document.getElementById('audio-status-label');
+      if (label) label.textContent = isAudioMuted ? "SOUND: OFF" : "SOUND: ON";
+
+      if (isAudioMuted) {
+        ['eq1', 'eq2', 'eq3'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.height = '4px';
+        });
+      } else {
+        playUiClickSound();
+        animateEqBars();
+      }
+    }
+
+    function animateEqBars() {
+      if (isAudioMuted) return;
+      document.getElementById('eq1').style.height = Math.floor(Math.random() * 12 + 4) + 'px';
+      document.getElementById('eq2').style.height = Math.floor(Math.random() * 14 + 4) + 'px';
+      document.getElementById('eq3').style.height = Math.floor(Math.random() * 10 + 4) + 'px';
+      setTimeout(animateEqBars, 150);
+    }
+
+    function playUiClickSound() {
+      if (isAudioMuted || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.04);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+      } catch(e){}
+    }
+
+    function playOrderChime() {
+      if (isAudioMuted || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.4);
+      } catch(e){}
+    }
+
+    /* ==========================================================================
+       CUSTOM CURSOR — desktop avec souris uniquement
+       ========================================================================== */
+    function initCustomCursor() {
+      if (IS_COARSE || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+      const dot = document.getElementById('custom-cursor-dot');
+      const ring = document.getElementById('custom-cursor-ring');
+      if (!dot || !ring) return;
+
+      document.documentElement.classList.add('has-custom-cursor');
+
+      let mouseX = 0, mouseY = 0;
+      let ringX = 0, ringY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = `${mouseX}px`;
+        dot.style.top = `${mouseY}px`;
+      }, { passive: true });
+
+      const renderCursor = () => {
+        if (document.hidden) { requestAnimationFrame(renderCursor); return; }
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        ring.style.left = `${ringX}px`;
+        ring.style.top = `${ringY}px`;
+        requestAnimationFrame(renderCursor);
+      };
+      renderCursor();
+
+      const interactiveSelector = 'a, button, input, select, textarea, label';
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest && e.target.closest(interactiveSelector)) {
+          ring.style.width = '54px';
+          ring.style.height = '54px';
+          ring.style.borderColor = 'rgba(255, 255, 255, 0.8)';
+          ring.style.background = 'rgba(255, 255, 255, 0.05)';
+        }
+      });
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.closest && e.target.closest(interactiveSelector)) {
+          ring.style.width = '36px';
+          ring.style.height = '36px';
+          ring.style.borderColor = 'rgba(255, 255, 255, 0.4)';
+          ring.style.background = 'transparent';
+        }
+      });
+    }
+
+    /* ==========================================================================
+       GLOBAL STARFIELD — 500 étoiles exactement (320 + 140 + 40)
+       ========================================================================== */
+    function startGlobalStarfield() {
+      const canvas = document.getElementById('global-starfield-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      const DPR = Math.min(window.devicePixelRatio || 1, IS_COARSE ? 1 : 1.5);
+
+      const resize = () => {
+        canvas.width = Math.round(window.innerWidth * DPR);
+        canvas.height = Math.round(window.innerHeight * DPR);
+      };
+      resize();
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 150);
+      }, { passive: true });
+
+      let pointerX = 0, pointerY = 0;
+      if (!IS_COARSE) {
+        window.addEventListener('mousemove', (e) => {
+          pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+          pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+        }, { passive: true });
+      }
+
+      const makeStars = (count, rMin, rRange, alphaMin, alphaRange, vyMin, vyRange, twMin, twRange) =>
+        Array.from({ length: count }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: rMin + Math.random() * rRange,
+          baseAlpha: alphaMin + Math.random() * alphaRange,
+          vy: -(vyMin + Math.random() * vyRange),
+          twinkleSpeed: twMin + Math.random() * twRange,
+          phase: Math.random() * Math.PI * 2
+        }));
+
+      // 320 + 140 + 40 = 500 étoiles au total
+      const layers = [
+        { stars: makeStars(320, 0.5, 0.7, 0.30, 0.35, 0.00004, 0.00006, 0.012, 0.018), color: '212, 212, 216', parallax: 6,  scrollFactor: 0.3 },
+        { stars: makeStars(140, 1.0, 1.0, 0.50, 0.30, 0.00008, 0.00010, 0.018, 0.022), color: '244, 244, 245', parallax: 14, scrollFactor: 0.6 },
+        { stars: makeStars(40,  1.5, 1.0, 0.70, 0.25, 0.00014, 0.00016, 0.028, 0.025), color: '255, 255, 255', parallax: 24, scrollFactor: 1.0 }
+      ];
+
+      let time = 0;
+
+      const renderFrame = () => {
+        time += 1;
+        const w = canvas.width;
+        const h = canvas.height;
+        const scrollOffset = window.scrollY * 0.00015;
+
+        ctx.clearRect(0, 0, w, h);
+
+        for (const layer of layers) {
+          const pxOff = pointerX * layer.parallax * DPR;
+          const pyOff = pointerY * layer.parallax * DPR;
+          for (const s of layer.stars) {
+            s.y += s.vy;
+            if (s.y < 0) s.y = 1;
+            const alpha = Math.max(0.08, s.baseAlpha + Math.sin(time * s.twinkleSpeed + s.phase) * 0.22);
+            const px = s.x * w + pxOff;
+            const py = ((s.y + scrollOffset * layer.scrollFactor) % 1) * h + pyOff;
+            ctx.fillStyle = `rgba(${layer.color}, ${alpha.toFixed(2)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, s.r * DPR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      };
+
+      if (REDUCED_MOTION) {
+        renderFrame();
+        return;
+      }
+
+      const frameInterval = IS_COARSE ? 33 : 0; // ~30 fps sur téléphone
+      let lastDraw = 0;
+
+      const loop = (now) => {
+        requestAnimationFrame(loop);
+        if (document.hidden) return;
+        if (frameInterval && now - lastDraw < frameInterval) return;
+        lastDraw = now;
+        renderFrame();
+      };
+      requestAnimationFrame(loop);
+    }
+
+    /* ==========================================================================
+       THREE.JS 3D INTERACTIVE EMBLEM ENGINE (allégé mobile)
+       ========================================================================== */
+    let scene, camera, renderer, starGroup, rimLight1;
+    let isDragging = false, prevMouse = { x: 0, y: 0 };
+    let targetRotation = { x: 0.08, y: 0 };
+    let vibeMode = 0;
+    let startTime = Date.now();
+    let heroInView = true;
+    let last3DFrame = 0;
+
+    function init3DHero() {
+      const canvas = document.getElementById('emblem-canvas');
+      const wrapper = document.getElementById('canvas-wrapper');
+      if (!canvas || !wrapper || typeof THREE === 'undefined') return;
+
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x050608, 0.024);
+
+      camera = new THREE.PerspectiveCamera(42, wrapper.clientWidth / wrapper.clientHeight, 0.1, 140);
+      const isNarrow = wrapper.clientWidth < 640;
+      camera.position.set(0, isNarrow ? 0 : -0.2, isNarrow ? 8.0 : 8.2);
+
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_COARSE ? 2 : 1.5));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.45;
+
+      starGroup = new THREE.Group();
+      starGroup.scale.setScalar(1.15);
+      scene.add(starGroup);
+
+      const upperStarShape = new THREE.Shape();
+      upperStarShape.moveTo(0, 2.35);
+      upperStarShape.quadraticCurveTo(0.14, 0.45, 0.35, 0.28);
+      upperStarShape.quadraticCurveTo(0.65, 0.12, 1.85, 0.05);
+      upperStarShape.quadraticCurveTo(0.65, -0.06, 0.35, -0.22);
+      upperStarShape.quadraticCurveTo(0.14, -0.45, 0, -2.15);
+      upperStarShape.quadraticCurveTo(-0.14, -0.45, -0.35, -0.22);
+      upperStarShape.quadraticCurveTo(-0.65, -0.06, -1.85, 0.05);
+      upperStarShape.quadraticCurveTo(-0.65, 0.12, -0.35, 0.28);
+      upperStarShape.quadraticCurveTo(-0.14, 0.45, 0, 2.35);
+
+      const extrudeSettings = {
+        steps: 2,
+        depth: 0.22,
+        bevelEnabled: true,
+        bevelThickness: 0.09,
+        bevelSize: 0.06,
+        bevelOffset: 0,
+        bevelSegments: 5
+      };
+
+      const upperGeo = new THREE.ExtrudeGeometry(upperStarShape, extrudeSettings);
+      upperGeo.translate(0, 0.55, -0.11);
+
+      const metallicStarMat = new THREE.MeshStandardMaterial({
+        color: 0x262930,
+        metalness: 0.95,
+        roughness: 0.18
+      });
+
+      starGroup.add(new THREE.Mesh(upperGeo, metallicStarMat));
+
+      const ambientLight = new THREE.AmbientLight(0xd4d4d8, 0.45);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
+      keyLight.position.set(3.5, 6, 5);
+      scene.add(keyLight);
+
+      rimLight1 = new THREE.PointLight(0xe4e4e7, 4.2, 22);
+      rimLight1.position.set(-4.8, 1.8, 2.5);
+      scene.add(rimLight1);
+
+      const rimLight2 = new THREE.PointLight(0x94a3b8, 3.0, 22);
+      rimLight2.position.set(4.8, -2.5, 3);
+      scene.add(rimLight2);
+
+      // Drag Controls (souris + tactile)
+      const onDown = (clientX, clientY) => {
+        isDragging = true;
+        prevMouse = { x: clientX, y: clientY };
+      };
+      const onMove = (clientX, clientY) => {
+        if (!isDragging) return;
+        const dx = clientX - prevMouse.x;
+        const dy = clientY - prevMouse.y;
+        targetRotation.y += dx * 0.008;
+        targetRotation.x += dy * 0.006;
+        targetRotation.x = Math.max(-0.6, Math.min(0.6, targetRotation.x));
+        prevMouse = { x: clientX, y: clientY };
+      };
+      const onUp = () => { isDragging = false; };
+
+      wrapper.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('mouseup', onUp, { passive: true });
+
+      wrapper.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      wrapper.addEventListener('touchmove', e => {
+        if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      wrapper.addEventListener('touchend', onUp, { passive: true });
+
+      let resizeRaf = null;
+      window.addEventListener('resize', () => {
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(() => {
+          resizeRaf = null;
+          if (!renderer || !camera) return;
+          const w = wrapper.clientWidth, h = wrapper.clientHeight;
+          if (!w || !h) return;
+          camera.aspect = w / h;
+          const narrow = w < 640;
+          camera.position.y = narrow ? 0 : -0.2;
+          camera.position.z = narrow ? 8.0 : 8.2;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+      }, { passive: true });
+
+      // Pause le rendu 3D quand le hero sort de l'écran
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          heroInView = entries[0].isIntersecting;
+        }, { threshold: 0.02 });
+        io.observe(wrapper);
+      }
+    }
+
+    function animate3D(now) {
+      requestAnimationFrame(animate3D);
+      if (!renderer || !scene || !camera || !starGroup) return;
+      if (document.hidden || !heroInView) return;
+
+      const ts = now || performance.now();
+      if (IS_COARSE && ts - last3DFrame < 33) return; // ~30 fps sur téléphone
+      last3DFrame = ts;
+
+      const elapsed = (Date.now() - startTime) / 1000;
+
+      if (!isDragging) targetRotation.y += 0.0055;
+      starGroup.rotation.y += (targetRotation.y - starGroup.rotation.y) * 0.08;
+      starGroup.rotation.x += (targetRotation.x - starGroup.rotation.x) * 0.08;
+      starGroup.position.y = Math.sin(elapsed * 1.5) * 0.14;
+
+      if (rimLight1) rimLight1.intensity = 3.8 + Math.sin(elapsed * 2.2) * 0.7;
+
+      renderer.render(scene, camera);
+    }
+
+    function toggleVibe() {
+      vibeMode = (vibeMode + 1) % 3;
+      const label = document.getElementById("vibe-label");
+
+      if (vibeMode === 0) {
+        if (rimLight1) rimLight1.color.setHex(0xe4e4e7);
+        if (label) label.textContent = "TITANIUM CHROME";
+      } else if (vibeMode === 1) {
+        if (rimLight1) rimLight1.color.setHex(0x3b82f6);
+        if (label) label.textContent = "CYBER BLUE";
+      } else {
+        if (rimLight1) rimLight1.color.setHex(0x10b981);
+        if (label) label.textContent = "OBSIDIAN EMERALD";
+      }
+    }
+
+    /* ==========================================================================
+       PRODUIT UNIQUE : ASTRON OBSIDIAN COMPRESSION TEE (2 VISUELS : FACE / DOS)
+       ========================================================================== */
+    const PRODUCT = {
+      id: "astron-obsidian-tee",
+      name: "ASTRON Obsidian Compression Tee",
+      subtitle: "Compression Pro • 250 GSM",
+      price: 69,
+      gsm: "250 GSM",
+      composition: "78% Nylon Tactel, 22% Élasthanne",
+      tag: "BEST SELLER",
+      images: {
+        front: "vibe_images/astron-tee-front-centered_1797861851903_4cf31b3f.png",
+        back: "vibe_images/astron-tee-back-portrait_1797861695280_b0ff7a6d.png"
+      },
+      features: [
+        "Tissu technique 78% Nylon Tactel, 22% Élasthanne",
+        "Coupe athlétique seconde peau 250 GSM ultra-respirante"
+      ]
+    };
+
+    const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
+    let selectedSize = "M";
+    let studioView = "front";
+    let productView = "front";
+
+    function imgAlt(view) {
+      return `ASTRON Obsidian Compression Tee — vue ${view === 'back' ? 'de dos' : 'de face'}`;
+    }
+
+    function swapImg(imgEl, src, alt) {
+      if (!imgEl) return;
+      if (imgEl.getAttribute('src') === src) return;
+      if (REDUCED_MOTION || !imgEl.getAttribute('src')) {
+        imgEl.src = src;
+        imgEl.alt = alt;
+        return;
+      }
+      imgEl.style.opacity = '0';
+      setTimeout(() => {
+        imgEl.src = src;
+        imgEl.alt = alt;
+        imgEl.style.opacity = '1';
+      }, 140);
+    }
+
+    function syncViewButtons() {
+      document.querySelectorAll('.sv-btn').forEach(btn => {
+        const active = btn.dataset.view === studioView;
+        btn.className = `sv-btn px-3.5 py-2 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold transition cursor-pointer border ${
+          active ? 'bg-white text-obsidian border-white' : 'bg-steel text-zinc-200 hover:text-white border-white/15'
+        }`;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('.pv-btn').forEach(btn => {
+        const active = btn.dataset.view === productView;
+        btn.className = `pv-btn px-3.5 py-1.5 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold border transition cursor-pointer ${
+          active ? 'bg-white text-obsidian border-white' : 'bg-black/70 text-zinc-200 border-white/20 hover:bg-black/90'
+        }`;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function setStudioView(view) {
+      studioView = view;
+      swapImg(document.getElementById('stage-img'), PRODUCT.images[view], imgAlt(view));
+      syncViewButtons();
+    }
+
+    function setProductView(view) {
+      productView = view;
+      swapImg(document.getElementById('prod-main-img'), PRODUCT.images[view], imgAlt(view));
+      syncViewButtons();
+    }
+
+    function renderProductCard() {
+      const mount = document.getElementById('product-mount');
+      if (!mount) return;
+
+      mount.innerHTML = `
+        <article class="obsidian-card rounded-3xl overflow-hidden max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2">
+          <div class="relative bg-[#07090d] select-none">
+            <img id="prod-main-img" src="${PRODUCT.images[productView]}" alt="${imgAlt(productView)}" width="1024" height="1280"
+                 decoding="async" class="fade-img block w-full h-auto aspect-[4/5] md:h-full object-cover">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_62%,rgba(4,5,7,0.5)_100%)] pointer-events-none"></div>
+            <div class="absolute top-4 left-4 bg-black/75 border border-white/10 text-zinc-200 text-[10px] font-grotesk uppercase tracking-[0.22em] px-3 py-1.5 rounded-full pointer-events-none">
+              ${PRODUCT.tag}
+            </div>
+            <div class="absolute bottom-4 left-4 flex items-center gap-1.5 bg-black/75 border border-white/10 p-1 rounded-xl">
+              <button type="button" data-view="front" onclick="setProductView('front'); playUiClickSound();" aria-pressed="${productView === 'front'}"
+                class="pv-btn px-3.5 py-1.5 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold border transition cursor-pointer ${productView === 'front' ? 'bg-white text-obsidian border-white' : 'bg-black/70 text-zinc-200 border-white/20 hover:bg-black/90'}">
+                Vue Face
+              </button>
+              <button type="button" data-view="back" onclick="setProductView('back'); playUiClickSound();" aria-pressed="${productView === 'back'}"
+                class="pv-btn px-3.5 py-1.5 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold border transition cursor-pointer ${productView === 'back' ? 'bg-white text-obsidian border-white' : 'bg-black/70 text-zinc-200 border-white/20 hover:bg-black/90'}">
+                Vue Dos
+              </button>
+            </div>
+          </div>
+          <div class="p-5 sm:p-8 flex flex-col justify-center gap-6">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">${PRODUCT.name}</h3>
+                <span class="font-mono font-bold text-xl text-white whitespace-nowrap">${PRODUCT.price} TND</span>
+              </div>
+              <p class="text-zinc-400 text-sm">${PRODUCT.subtitle}</p>
+
+              <ul class="space-y-2.5 text-xs text-zinc-300">
+                ${PRODUCT.features.map(f => `
+                  <li class="flex items-start gap-2">
+                    <span class="text-white font-bold">✦</span>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="bg-white/10 border border-white/15 px-3 py-1 rounded-lg text-[10px] font-mono text-white">${PRODUCT.gsm}</span>
+                <span class="bg-white/10 border border-white/15 px-3 py-1 rounded-lg text-[10px] font-grotesk text-zinc-300">Nylon Tactel 78/22</span>
+                <span class="bg-white/10 border border-white/15 px-3 py-1 rounded-lg text-[10px] font-grotesk text-zinc-300">Seconde peau</span>
+              </div>
+
+              <div class="pt-1">
+                <div class="flex items-center justify-between text-[11px] font-grotesk uppercase tracking-wider text-zinc-400 mb-2">
+                  <span>Taille sélectionnée</span>
+                  <span class="text-zinc-500 font-mono">${PRODUCT.gsm}</span>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5">
+                  ${SIZES.map(size => `
+                    <button type="button" onclick="selectProductSize('${size}')"
+                      class="py-2.5 rounded-xl text-xs font-grotesk font-bold transition cursor-pointer border ${
+                        selectedSize === size
+                          ? 'bg-white/15 border-white/50 text-white shadow-sm'
+                          : 'bg-obsidian/90 border-white/10 text-zinc-400 hover:border-white/30 hover:text-white'
+                      }">
+                      ${size}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <button type="button" onclick="addToCart()"
+                class="w-full bg-white hover:bg-zinc-200 text-obsidian font-grotesk font-bold text-xs uppercase tracking-[0.2em] py-3.5 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01]">
+                <span>Ajouter au Panier</span>
+                <span class="text-zinc-600 font-mono">• ${selectedSize}</span>
+              </button>
+              <div class="flex items-center justify-center gap-4 text-[11px] text-zinc-400">
+                <span>✓ Paiement à la livraison</span>
+                <span>✓ 24–48h en Tunisie</span>
+              </div>
+              <button type="button" onclick="openQuickView(); playUiClickSound();"
+                class="w-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-white/25 text-zinc-200 font-grotesk text-[11px] uppercase tracking-[0.2em] py-3 rounded-xl transition cursor-pointer">
+                Détails techniques
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+
+      syncViewButtons();
+    }
+
+    function selectProductSize(size) {
+      selectedSize = size;
+      playUiClickSound();
+      renderProductCard();
+    }
+
+    function openQuickView() {
+      const content = document.getElementById('quickview-content');
+      if (!content) return;
+
+      content.innerHTML = `
+        <div class="space-y-4 sm:col-span-2">
+          <h4 class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">${PRODUCT.name}</h4>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-grotesk">
+            <span class="bg-white/10 border border-white/20 px-3 py-1 rounded-lg text-white font-mono">${PRODUCT.gsm}</span>
+            <span class="text-zinc-400">${PRODUCT.composition}</span>
+          </div>
+          <ul class="space-y-2 text-xs text-zinc-300">
+            ${PRODUCT.features.map(f => `
+              <li class="flex items-start gap-2">
+                <span class="text-white font-bold">✦</span>
+                <span>${f}</span>
+              </li>
+            `).join('')}
+          </ul>
+          <div class="pt-2">
+            <button type="button" onclick="addToCart(); closeQuickView();"
+              class="w-full bg-white hover:bg-zinc-200 text-obsidian font-grotesk font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl transition cursor-pointer">
+              Ajouter au Panier (${selectedSize}) — ${PRODUCT.price} TND
+            </button>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('quickview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById('quickview-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ==========================================================================
+       GUIDE DES TAILLES (RECOMMANDATION)
+       ========================================================================== */
+    let fitPreference = 'pro';
+
+    function updateHeightSlider(val) {
+      document.getElementById('slider-height-val').textContent = `${val} cm`;
+    }
+
+    function updateWeightSlider(val) {
+      document.getElementById('slider-weight-val').textContent = `${val} kg`;
+    }
+
+    function setFitPref(pref) {
+      fitPreference = pref;
+      const proBtn = document.getElementById('fit-pro');
+      const comfBtn = document.getElementById('fit-comfort');
+
+      if (pref === 'pro') {
+        proBtn.className = "fit-pref-btn bg-white/15 border border-white/40 text-white text-xs font-grotesk uppercase tracking-wider py-3.5 px-3 rounded-xl font-bold transition cursor-pointer";
+        comfBtn.className = "fit-pref-btn bg-obsidian border border-white/10 text-zinc-400 hover:text-white text-xs font-grotesk uppercase tracking-wider py-3.5 px-3 rounded-xl font-bold transition cursor-pointer";
+      } else {
+        comfBtn.className = "fit-pref-btn bg-white/15 border border-white/40 text-white text-xs font-grotesk uppercase tracking-wider py-3.5 px-3 rounded-xl font-bold transition cursor-pointer";
+        proBtn.className = "fit-pref-btn bg-obsidian border border-white/10 text-zinc-400 hover:text-white text-xs font-grotesk uppercase tracking-wider py-3.5 px-3 rounded-xl font-bold transition cursor-pointer";
+      }
+    }
+
+    function calculateSize() {
+      const h = parseFloat(document.getElementById('calc-height-slider').value);
+      const w = parseFloat(document.getElementById('calc-weight-slider').value);
+
+      let idx = 1;
+      if (w < 62 && h < 172) idx = 0;
+      else if (w <= 75 && h <= 180) idx = 1;
+      else if (w <= 88 && h <= 188) idx = 2;
+      else if (w <= 100 && h <= 195) idx = 3;
+      else idx = 4;
+
+      if (fitPreference === 'comfort' && idx < 4) idx += 1;
+
+      const recommended = SIZES[idx];
+      document.getElementById('rec-size-badge').textContent = recommended;
+      document.getElementById('rec-size-note').textContent =
+        fitPreference === 'pro'
+          ? `Fit compression ajusté seconde peau pour ${h} cm / ${w} kg.`
+          : `Coupe détendue (+1 taille) pour ${h} cm / ${w} kg.`;
+
+      document.getElementById('size-result').classList.remove('hidden');
+
+      selectedSize = recommended;
+      renderProductCard();
+      showToast(`Taille ${recommended} appliquée sur l'ASTRON Tee !`);
+    }
+
+    /* ==========================================================================
+       CART & TUNISIA COD CHECKOUT
+       ========================================================================== */
+    let cart = JSON.parse(localStorage.getItem('astron_cart') || '[]');
+
+    function saveCart() {
+      localStorage.setItem('astron_cart', JSON.stringify(cart));
+    }
+
+    function addToCart() {
+      playUiClickSound();
+      const size = selectedSize;
+      const existing = cart.find(item => item.id === PRODUCT.id && item.size === size);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: PRODUCT.id,
+          name: PRODUCT.name,
+          price: PRODUCT.price,
+          size: size,
+          image: PRODUCT.images.front,
+          qty: 1
+        });      }
+
+      saveCart();
+
+      const receipt = document.getElementById('order-receipt');
+      const checkoutSection = document.getElementById('checkout-section');
+      if (receipt) receipt.classList.add('hidden');
+      if (checkoutSection) checkoutSection.classList.remove('hidden');
+
+      updateCartUI();
+      toggleCart(true);
+      showToast(`${PRODUCT.name} (${size}) ajouté au panier`);
+    }
+
+    function updateQty(index, delta) {
+      playUiClickSound();
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const shippingEl = document.getElementById('cart-shipping');
+      const totalEl = document.getElementById('cart-total');
+      const freeBar = document.getElementById('free-shipping-bar');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <p class="text-zinc-500 text-sm">Votre panier ASTRON est vide.</p>
+            <button type="button" onclick="toggleCart(false)" class="text-xs font-grotesk uppercase tracking-widest text-zinc-300 underline cursor-pointer">
+              Découvrir le tee
+            </button>
+          </div>
+        `;
+        subtotalEl.textContent = "0 TND";
+        shippingEl.textContent = "7 TND";
+        shippingEl.className = "text-zinc-400 font-mono";
+        totalEl.textContent = "0 TND";
+        freeBar.textContent = "Livraison gratuite dès 150 TND";
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="bg-obsidian border border-white/10 p-3.5 rounded-2xl flex items-center gap-3.5">
+          <div class="w-14 h-16 bg-carbon rounded-xl flex-shrink-0 overflow-hidden border border-white/10">
+            <img src="${PRODUCT.images.front}" alt="${item.name}" width="1024" height="1280" loading="lazy" decoding="async" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-bold text-white truncate">${item.name}</h4>
+            <p class="text-[11px] text-zinc-400 mt-0.5">Taille: <span class="text-white font-bold">${item.size}</span> • ${item.price} TND</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button type="button" onclick="updateQty(${idx}, -1)" aria-label="Réduire la quantité" class="w-6 h-6 rounded-lg bg-steel text-white text-xs font-bold cursor-pointer hover:bg-zinc-700">-</button>
+              <span class="text-xs font-bold font-mono px-1">${item.qty}</span>
+              <button type="button" onclick="updateQty(${idx}, 1)" aria-label="Augmenter la quantité" class="w-6 h-6 rounded-lg bg-steel text-white text-xs font-bold cursor-pointer hover:bg-zinc-700">+</button>
+            </div>
+          </div>
+          <div class="text-right font-grotesk font-bold text-sm text-white font-mono">
+            ${item.price * item.qty} TND
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const shipping = subtotal >= 150 ? 0 : 7;
+      const total = subtotal + shipping;
+
+      subtotalEl.textContent = `${subtotal} TND`;
+      shippingEl.textContent = shipping === 0 ? "GRATUITE" : "7 TND";
+      shippingEl.className = shipping === 0 ? "text-emerald-400 font-bold font-mono" : "text-zinc-400 font-mono";
+      totalEl.textContent = `${total} TND`;
+
+      if (subtotal >= 150) {
+        freeBar.innerHTML = `<span class="text-emerald-400 font-semibold">✦ Livraison Gratuite débloquée !</span>`;
+      } else {
+        freeBar.textContent = `Plus que ${150 - subtotal} TND pour la livraison gratuite`;
+      }
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (!drawer) return;
+      if (open) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+    }
+
+    async function handleCheckout(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast("Ajoutez au moins un article avant de commander.");
+        return;
+      }
+
+      const submitBtn = document.getElementById('submit-order-btn');
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.textContent = "ENREGISTREMENT...";
+      submitBtn.disabled = true;
+
+      try {
+        const name = document.getElementById('cust-name').value.trim();
+        const phone = document.getElementById('cust-phone').value.trim();
+        const gov = document.getElementById('cust-gov').value;
+        const address = document.getElementById('cust-address').value.trim();
+
+        const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+        const shipping = subtotal >= 150 ? 0 : 7;
+        const total = subtotal + shipping;
+        const orderRef = "AST-" + Math.floor(100000 + Math.random() * 900000);
+
+        const newOrder = {
+          orderRef: orderRef,
+          customerName: name,
+          phone: phone,
+          governorate: gov,
+          address: address,
+          items: cart.map(i => `${i.name} (${i.size}) x${i.qty}`).join(", "),
+          subtotal: subtotal,
+          shipping: shipping,
+          totalPrice: total,
+          status: "PENDING",
+          date: new Date().toLocaleString("fr-FR")
+        };
+
+        try {
+          await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newOrder)
+          });
+        } catch(wErr) {}
+
+        ordersStore.unshift(newOrder);
+        saveOrdersStore();
+        renderAdminDashboard();
+
+        playOrderChime();
+
+        const receiptDetails = document.getElementById('receipt-details');
+        receiptDetails.innerHTML = `
+          <div><strong>Réf Commande :</strong> <span class="font-mono text-emerald-400 font-bold">${orderRef}</span></div>
+          <div><strong>Client :</strong> ${name} (${phone})</div>
+          <div><strong>Adresse :</strong> ${address}, ${gov}</div>
+          <div><strong>Articles :</strong> ${newOrder.items}</div>
+          <div><strong>Total à payer à la livraison (COD) :</strong> <span class="text-white font-bold text-sm font-mono">${total} TND</span></div>
+        `;
+
+        document.getElementById('checkout-section').classList.add('hidden');
+        document.getElementById('order-receipt').classList.remove('hidden');
+
+        cart = [];
+        saveCart();
+        updateCartUI();
+        showToast("Commande enregistrée avec succès !");
+
+      } catch (err) {
+        showToast("Erreur lors de la validation. Veuillez réessayer.");
+      } finally {
+        submitBtn.textContent = originalBtnText;
+        submitBtn.disabled = false;
+      }
+    }
+
+    function resetAfterReceipt() {
+      document.getElementById('order-receipt').classList.add('hidden');
+      document.getElementById('checkout-section').classList.remove('hidden');
+      toggleCart(false);
+    }
+
+    /* ==========================================================================
+       ADMIN CONSOLE
+       ========================================================================== */
+    let ordersStore = JSON.parse(localStorage.getItem('astron_admin_orders') || '[]');
+
+    if (ordersStore.length === 0) {
+      ordersStore = [
+        {
+          orderRef: "AST-849201",
+          customerName: "Sami Ben Ali",
+          phone: "55123456",
+          governorate: "Tunis",
+          address: "Les Berges du Lac 2",
+          items: "ASTRON Obsidian Compression Tee (L) x1",
+          subtotal: 69,
+          shipping: 7,
+          totalPrice: 76,
+          status: "CONFIRMED",
+          date: "26/11/2026, 14:20"
+        },
+        {
+          orderRef: "AST-392018",
+          customerName: "Youssef Gharbi",
+          phone: "98765432",
+          governorate: "Sousse",
+          address: "Kantaoui Resort",
+          items: "ASTRON Obsidian Compression Tee (M) x2",
+          subtotal: 138,
+          shipping: 7,
+          totalPrice: 145,
+          status: "SHIPPED",
+          date: "25/11/2026, 09:45"
+        }
+      ];
+      localStorage.setItem('astron_admin_orders', JSON.stringify(ordersStore));
+    }
+
+    function saveOrdersStore() {
+      localStorage.setItem('astron_admin_orders', JSON.stringify(ordersStore));
+    }
+
+    function toggleAdminConsole() {
+      const consoleEl = document.getElementById('admin-console');
+      if (!consoleEl) return;
+      consoleEl.classList.toggle('hidden');
+      if (!consoleEl.classList.contains('hidden')) {
+        consoleEl.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+      }
+    }
+
+    let adminFilterStatus = "ALL";
+    let adminSearchQuery = "";
+
+    function filterAdminStatus(status) {
+      adminFilterStatus = status;
+      document.querySelectorAll('.admin-status-btn').forEach(btn => {
+        const active = btn.dataset.status === status;
+        btn.className = `admin-status-btn text-xs font-grotesk font-bold px-3.5 py-2 rounded-xl transition cursor-pointer whitespace-nowrap ${
+          active ? 'bg-white text-obsidian' : 'bg-obsidian border border-white/10 text-zinc-400'
+        }`;
+      });
+      renderAdminDashboard();
+    }
+
+    function filterAdminOrders() {
+      adminSearchQuery = document.getElementById('admin-search-input').value.toLowerCase().trim();
+      renderAdminDashboard();
+    }
+
+    function updateOrderStatus(ref, newStatus) {
+      const order = ordersStore.find(o => o.orderRef === ref);
+      if (order) {
+        order.status = newStatus;
+        saveOrdersStore();
+        renderAdminDashboard();
+        showToast(`Statut ${ref} mis à jour : ${newStatus}`);
+      }
+    }
+
+    function exportOrdersToCSV() {
+      if (ordersStore.length === 0) return;
+      let csv = "Ref,Client,Phone,Gov,Address,Items,Total,Status,Date\n";
+      ordersStore.forEach(o => {
+        csv += `"${o.orderRef}","${o.customerName}","${o.phone}","${o.governorate}","${o.address}","${o.items}",${o.totalPrice},"${o.status}","${o.date}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ASTRON_Orders_${Date.now()}.csv`;
+      a.click();
+    }
+
+    function renderAdminDashboard() {
+      const tbody = document.getElementById('admin-orders-tbody');
+      const totalRevEl = document.getElementById('admin-total-revenue');
+      const totalCountEl = document.getElementById('admin-total-count');
+
+      if (!tbody) return;
+
+      let filtered = ordersStore;
+      if (adminFilterStatus !== "ALL") {
+        filtered = filtered.filter(o => o.status === adminFilterStatus);
+      }
+      if (adminSearchQuery) {
+        filtered = filtered.filter(o =>
+          o.customerName.toLowerCase().includes(adminSearchQuery) ||
+          o.orderRef.toLowerCase().includes(adminSearchQuery) ||
+          o.phone.includes(adminSearchQuery)
+        );
+      }
+
+      const totalRevenue = ordersStore.reduce((acc, o) => acc + (o.status !== 'CANCELLED' ? o.totalPrice : 0), 0);
+      totalRevEl.textContent = `${totalRevenue} TND`;
+      totalCountEl.textContent = ordersStore.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="px-5 py-8 text-center text-zinc-500">
+              Aucune commande ne correspond aux critères de recherche.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(o => `
+        <tr class="hover:bg-white/[0.02]">
+          <td class="px-5 py-4 font-mono font-bold text-white">${o.orderRef}</td>
+          <td class="px-5 py-4">
+            <div class="font-semibold text-white">${o.customerName}</div>
+            <div class="text-zinc-500 text-[11px] font-mono">${o.phone}</div>
+          </td>
+          <td class="px-5 py-4 font-semibold">${o.governorate}</td>
+          <td class="px-5 py-4 max-w-xs truncate text-zinc-400" title="${o.items}">${o.items}</td>
+          <td class="px-5 py-4 font-mono font-bold text-white">${o.totalPrice} TND</td>
+          <td class="px-5 py-4">
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-grotesk font-bold uppercase tracking-wider ${
+              o.status === 'CONFIRMED' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
+              o.status === 'SHIPPED' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' :
+              o.status === 'CANCELLED' ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30' :
+              'bg-amber-500/20 text-amber-400 border border-amber-500/30'
+            }">
+              ${o.status}
+            </span>
+          </td>
+          <td class="px-5 py-4 text-right space-x-1">
+            <select onchange="updateOrderStatus('${o.orderRef}', this.value)" class="bg-carbon border border-white/10 text-[10px] text-white rounded-lg px-2 py-1 outline-none">
+              <option value="PENDING" ${o.status === 'PENDING' ? 'selected' : ''}>En attente</option>
+              <option value="CONFIRMED" ${o.status === 'CONFIRMED' ? 'selected' : ''}>Confirmer</option>
+              <option value="SHIPPED" ${o.status === 'SHIPPED' ? 'selected' : ''}>Expédier</option>
+              <option value="CANCELLED" ${o.status === 'CANCELLED' ? 'selected' : ''}>Annuler</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    /* ==========================================================================
+       FAQ ACCORDION
+       ========================================================================== */
+    const faqs = [
+      {
+        q: "Quels sont les délais de livraison en Tunisie ?",
+        a: "Nous livrons sur l'ensemble des 24 Gouvernorats tunisiens sous 24h à 48h ouvrables via notre service de messagerie express."
+      },
+      {
+        q: "Comment fonctionne le paiement à la livraison (COD) ?",
+        a: "Vous ne payez rien en ligne. Vous validez votre commande sur le site, puis vous réglez le montant exact en espèces directement au livreur à la réception de votre colis."
+      },
+      {
+        q: "Comment choisir la bonne taille pour l'ASTRON Tee ?",
+        a: "L'ASTRON Tee est conçu pour offrir un maintien seconde peau. Utilisez notre Guide des Tailles dans la section dédiée pour obtenir une recommandation basée sur votre taille et votre poids."
+      },
+      {
+        q: "Les frais de livraison sont-ils gratuits ?",
+        a: "La livraison est fixée au tarif standard de 7 TND, et devient 100% GRATUITE pour toute commande égale ou supérieure à 150 TND."
+      }
+    ];
+
+    function renderFAQ() {
+      const container = document.getElementById('faq-container');
+      if (!container) return;
+      container.innerHTML = faqs.map((f, i) => `
+        <div class="obsidian-card rounded-2xl overflow-hidden border border-white/10">
+          <button type="button" onclick="toggleFaq(${i}); playUiClickSound();" class="w-full text-left px-5 sm:px-6 py-5 flex justify-between items-center gap-4 text-white font-grotesk font-bold text-sm sm:text-base cursor-pointer">
+            <span>${f.q}</span>
+            <span id="faq-icon-${i}" class="text-xl leading-none text-zinc-400 flex-shrink-0">+</span>
+          </button>
+          <div id="faq-ans-${i}" class="hidden px-5 sm:px-6 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+            ${f.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(index) {
+      const ans = document.getElementById(`faq-ans-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      if (ans) {
+        ans.classList.toggle('hidden');
+        if (icon) icon.textContent = ans.classList.contains('hidden') ? '+' : '−';
+      }
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value;
+      if (email) {
+        showToast("Code promo 'ASTRON10' activé pour votre e-mail !");
+        document.getElementById('newsletter-email').value = "";
+      }
+    }
+
+    /* ==========================================================================
+       TOAST
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const msg = document.getElementById('toast-msg');
+      if (!box || !msg) return;
+
+      msg.textContent = message;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      box.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('translate-y-0', 'opacity-100');
+        box.classList.add('translate-y-24', 'opacity-0');
+      }, 3500);
+    }
+
+    /* Initialisation globale */
+    document.addEventListener('DOMContentLoaded', () => {
+      initCustomCursor();
+      startGlobalStarfield();
+      init3DHero();
+      animate3D();
+      renderProductCard();
+      updateCartUI();
+      renderAdminDashboard();
+      renderFAQ();
+    });
+  </script>
+</body>
+</html>
