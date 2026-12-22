@@ -7,6 +7,18 @@
   <meta name="description" content="ASTRON Obsidian Compression Tee — T-shirt technique 250 GSM, compression seconde peau. Livraison 24–48h partout en Tunisie, paiement à la livraison." />
   <title>ASTRON | Obsidian Compression Tee — T-Shirt 250 GSM</title>
 
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 70'%3E%3Crect width='60' height='70' rx='12' fill='%23050608'/%3E%3Cpath d='M30 4 C31 24, 33 27, 54 29 C33 31, 31 34, 30 66 C29 34, 27 31, 6 29 C27 27, 29 24, 30 4 Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / partage social (bdel el domaine ken mouch hedha) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ASTRON" />
+  <meta property="og:title" content="ASTRON | Obsidian Compression Tee — T-Shirt 250 GSM" />
+  <meta property="og:description" content="Compression seconde peau 250 GSM. Livraison 24–48h partout en Tunisie, paiement à la livraison." />
+  <meta property="og:image" content="https://astron-tn.github.io/astron/astron-tee-front-centered.png" />
+  <meta property="og:url" content="https://astron-tn.github.io/astron/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -242,11 +254,10 @@
   <header class="glass-nav fixed top-0 inset-x-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
       <a href="#" class="flex items-center gap-2.5 sm:gap-3 group" onclick="playUiClickSound()">
-        <svg class="w-7 h-9 sm:w-8 sm:h-10 text-white transition-transform duration-300 group-hover:scale-110" viewBox="0 0 60 110" fill="none">
+        <svg class="w-7 h-9 sm:w-8 sm:h-10 text-white transition-transform duration-300 group-hover:scale-110" viewBox="0 0 60 70" fill="none">
           <path d="M30 4 C31 24, 33 27, 54 29 C33 31, 31 34, 30 66 C29 34, 27 31, 6 29 C27 27, 29 24, 30 4 Z" fill="url(#navStarGrad)"/>
-          <path d="M30 70 C31 76, 33 78, 35 79 C32 80, 31 85, 30 106 C29 85, 28 80, 25 79 C27 78, 29 76, 30 70 Z" fill="url(#navStarGrad)"/>
           <defs>
-            <linearGradient id="navStarGrad" x1="0" y1="0" x2="60" y2="110" gradientUnits="userSpaceOnUse">
+            <linearGradient id="navStarGrad" x1="0" y1="0" x2="60" y2="66" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#ffffff"/>
               <stop offset="55%" stop-color="#a1a1aa"/>
               <stop offset="100%" stop-color="#52525b"/>
@@ -263,14 +274,14 @@
         <a href="#collection" onclick="playUiClickSound()" class="hover:text-white transition">Le Tee</a>
         <a href="#tech-lab" onclick="playUiClickSound()" class="hover:text-white transition">Tech Lab</a>
         <a href="#size-finder" onclick="playUiClickSound()" class="hover:text-white transition">Guide des Tailles</a>
+        <a href="#fidelite" onclick="playUiClickSound()" class="hover:text-white transition">Fidélité</a>
         <a href="#faq-section" onclick="playUiClickSound()" class="hover:text-white transition">FAQ</a>
-        <button type="button" onclick="toggleAdminConsole(); playUiClickSound();" class="hover:text-emerald-400 transition text-zinc-500 flex items-center gap-1.5 font-bold">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          Console COD
-        </button>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button type="button" onclick="toggleMobileMenu(); playUiClickSound();" aria-label="Menu" class="md:hidden w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.09] flex items-center justify-center text-white cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
         <button type="button" onclick="toggleCart(true); playUiClickSound();" class="relative flex items-center gap-2.5 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-white/25 px-3.5 sm:px-4 py-2.5 rounded-xl transition cursor-pointer">
           <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -279,6 +290,14 @@
           <span id="cart-badge" class="bg-white text-obsidian text-xs font-bold px-2 py-0.5 rounded-full font-mono">0</span>
         </button>
       </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 px-4 sm:px-6 py-3 flex-col gap-1">
+      <a href="#collection" onclick="toggleMobileMenu(false); playUiClickSound();" class="px-3 py-3 rounded-xl text-xs font-grotesk uppercase tracking-[0.22em] text-zinc-300 hover:text-white hover:bg-white/5">Le Tee</a>
+      <a href="#tech-lab" onclick="toggleMobileMenu(false); playUiClickSound();" class="px-3 py-3 rounded-xl text-xs font-grotesk uppercase tracking-[0.22em] text-zinc-300 hover:text-white hover:bg-white/5">Tech Lab</a>
+      <a href="#size-finder" onclick="toggleMobileMenu(false); playUiClickSound();" class="px-3 py-3 rounded-xl text-xs font-grotesk uppercase tracking-[0.22em] text-zinc-300 hover:text-white hover:bg-white/5">Guide des Tailles</a>
+      <a href="#fidelite" onclick="toggleMobileMenu(false); playUiClickSound();" class="px-3 py-3 rounded-xl text-xs font-grotesk uppercase tracking-[0.22em] text-zinc-300 hover:text-white hover:bg-white/5">Fidélité</a>
+      <a href="#faq-section" onclick="toggleMobileMenu(false); playUiClickSound();" class="px-3 py-3 rounded-xl text-xs font-grotesk uppercase tracking-[0.22em] text-zinc-300 hover:text-white hover:bg-white/5">FAQ</a>
     </div>
   </header>
 
@@ -307,7 +326,7 @@
           FORGED IN OBSIDIAN.
         </h1>
         <p class="text-zinc-300/95 text-sm sm:text-base max-w-xl leading-relaxed mb-8 font-normal">
-          L'ASTRON Tee : compression seconde peau 250 GSM, coupe athlétique et dos uni. Une seule pièce, usinée dans les moindres détails pour la performance ultime.
+          L'ASTRON Tee : compression seconde peau 250 GSM, coupe athlétique, finitions premium.
         </p>
         <div class="flex flex-wrap items-center gap-4">
           <a href="#collection" onclick="playUiClickSound()" class="bg-white hover:bg-zinc-200 text-obsidian font-grotesk font-bold text-xs sm:text-sm uppercase tracking-[0.2em] px-8 py-4 rounded-xl transition shadow-xl shadow-white/10 hover:scale-[1.02] active:scale-[0.98]">
@@ -317,16 +336,6 @@
             Guide des Tailles
           </a>
         </div>
-      </div>
-
-      <div class="pointer-events-auto bg-black/70 sm:backdrop-blur-xl border border-white/10 p-4 rounded-2xl flex items-center gap-4 self-start lg:self-end">
-        <div class="flex flex-col">
-          <span class="text-[9px] font-grotesk uppercase tracking-widest text-zinc-500">REFLET METAL 3D</span>
-          <span id="vibe-label" class="text-xs font-grotesk uppercase tracking-[0.2em] text-zinc-200 font-bold">TITANIUM CHROME</span>
-        </div>
-        <button type="button" onclick="toggleVibe(); playUiClickSound();" class="bg-white/10 hover:bg-white/20 text-white text-[11px] font-grotesk uppercase tracking-wider py-2.5 px-4 rounded-xl border border-white/15 transition cursor-pointer">
-          Changer Shader
-        </button>
       </div>
     </div>
   </section>
@@ -372,7 +381,6 @@
       <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white mt-2">
         LE T-SHIRT ASTRON
       </h2>
-      <p class="text-zinc-400 text-sm sm:text-base mt-3">Face et dos. Rien d'autre à ajouter.</p>
     </div>
 
     <div id="product-mount">
@@ -389,7 +397,7 @@
           INGÉNIERIE DE COMPRESSION
         </h2>
         <p class="text-zinc-400 text-sm sm:text-base mt-4 leading-relaxed">
-          Chaque fibre de l'ASTRON Tee est calibrée en grammage GSM pour optimiser le retour veineux, la thermorégulation et la durabilité sous contrainte athlétique extrême.
+          Compression, thermorégulation et durabilité.
         </p>
       </div>
 
@@ -397,31 +405,19 @@
         <div class="glass-card p-7 sm:p-8 rounded-3xl relative overflow-hidden">
           <div class="text-4xl font-display font-extrabold text-white mb-2">250 GSM</div>
           <h3 class="text-lg font-bold text-zinc-200 mb-2">Tactel Vectoriel Seconde Peau</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed mb-6">Maintien musculaire continu à haute pression. Réduit les micro-traumatismes musculaires lors des mouvements explosifs.</p>
-          <div class="w-full bg-obsidian rounded-full h-2 overflow-hidden border border-white/10">
-            <div class="bg-white h-full w-[85%] rounded-full"></div>
-          </div>
-          <span class="text-[10px] font-grotesk text-zinc-400 uppercase tracking-widest mt-2 block">Niveau de Compression : 85%</span>
+          <p class="text-xs text-zinc-400 leading-relaxed">Maintien musculaire continu à haute pression.</p>
         </div>
 
         <div class="glass-card p-7 sm:p-8 rounded-3xl relative overflow-hidden">
           <div class="text-3xl sm:text-4xl font-display font-extrabold text-white mb-2">78 / 22</div>
           <h3 class="text-lg font-bold text-zinc-200 mb-2">Nylon Tactel & Élasthanne</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed mb-6">Tissu stretch à séchage rapide qui conserve sa forme et son élasticité après plus de 500 cycles de lavage.</p>
-          <div class="w-full bg-obsidian rounded-full h-2 overflow-hidden border border-white/10">
-            <div class="bg-white h-full w-[92%] rounded-full"></div>
-          </div>
-          <span class="text-[10px] font-grotesk text-zinc-400 uppercase tracking-widest mt-2 block">Élasticité & Reprise : 92%</span>
+          <p class="text-xs text-zinc-400 leading-relaxed">Stretch à séchage rapide, garde sa forme et son élasticité.</p>
         </div>
 
         <div class="glass-card p-7 sm:p-8 rounded-3xl relative overflow-hidden">
           <div class="text-4xl font-display font-extrabold text-white mb-2">FLATLOCK</div>
           <h3 class="text-lg font-bold text-zinc-200 mb-2">Coutures Plates & Finitions Premium</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed mb-6">Coutures plates anti-frottement et finitions imprimées en haute définition pour une tenue irréprochable.</p>
-          <div class="w-full bg-obsidian rounded-full h-2 overflow-hidden border border-white/10">
-            <div class="bg-white h-full w-[98%] rounded-full"></div>
-          </div>
-          <span class="text-[10px] font-grotesk text-zinc-400 uppercase tracking-widest mt-2 block">Durabilité & Tenue : 98%</span>
+          <p class="text-xs text-zinc-400 leading-relaxed">Coutures plates anti-frottement, finitions imprimées haute définition.</p>
         </div>
       </div>
     </div>
@@ -437,36 +433,12 @@
           <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase text-white leading-tight">
             CALCUL DE TAILLE
           </h2>
-          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Notre algorithme combine votre indice de masse corporelle (IMC) et vos préférences de coupe pour calibrer instantanément votre taille idéale sur l'ASTRON Tee.
-          </p>
-
-          <div class="space-y-4 pt-2">
-            <div class="flex items-center gap-3">
-              <span class="w-6 h-6 rounded-full bg-white/10 text-white font-mono text-xs flex items-center justify-center font-bold">1</span>
-              <span class="text-xs text-zinc-300">Ajustement anatomique au millimètre près</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="w-6 h-6 rounded-full bg-white/10 text-white font-mono text-xs flex items-center justify-center font-bold">2</span>
-              <span class="text-xs text-zinc-300">Prise en compte du drop épaule/taille</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="w-6 h-6 rounded-full bg-white/10 text-white font-mono text-xs flex items-center justify-center font-bold">3</span>
-              <span class="text-xs text-zinc-300">Application automatique sur vos futurs achats</span>
-            </div>
-          </div>
         </div>
 
         <div class="lg:col-span-7">
           <div class="obsidian-card p-5 sm:p-10 rounded-3xl space-y-8">
-            <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-5">
-              <div>
-                <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Guide des Tailles</h3>
-                <p class="text-zinc-400 text-xs mt-0.5">Calibrage basé sur l'anatomie athlétique</p>
-              </div>
-              <span class="bg-white/10 text-white text-[10px] font-grotesk uppercase tracking-widest px-3 py-1.5 rounded-full border border-white/15 whitespace-nowrap">
-                Algorithme V2.8
-              </span>
+            <div class="border-b border-white/10 pb-5">
+              <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">Guide des Tailles</h3>
             </div>
 
             <div class="space-y-2">
@@ -519,43 +491,47 @@
     </div>
   </section>
 
-  <!-- CUSTOMER REVIEWS & TESTIMONIALS -->
-  <section class="cv-auto relative z-10 border-t border-white/[0.06] bg-carbon/40 py-20 sm:py-24">
+  <!-- PROGRAMME FIDÉLITÉ -->
+  <section id="fidelite" class="cv-auto relative z-10 border-t border-white/[0.06] bg-carbon/40 py-20 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
       <div class="text-center max-w-2xl mx-auto">
-        <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">AVIS VERIFIÉS</span>
+        <span class="font-grotesk text-zinc-400 text-xs uppercase tracking-[0.26em] font-semibold">PROGRAMME FIDÉLITÉ</span>
         <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-2">
-          RETOURS DES ATHLÈTES
+          VOS POINTS ASTRON
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        <div class="obsidian-card p-7 sm:p-8 rounded-3xl space-y-4">
-          <div class="flex items-center gap-1 text-white text-sm">★★★★★</div>
-          <p class="text-xs text-zinc-300 leading-relaxed">"Le tissu 250 GSM de l'ASTRON Tee est incroyable. Les finitions sont encore plus nettes en vrai et le maintien est parfait pendant mes séances de powerlifting à Tunis."</p>
-          <div class="pt-2 border-t border-white/10 flex justify-between items-center text-xs gap-2">
-            <span class="font-bold text-white">Karim B.</span>
-            <span class="text-emerald-400 text-[10px] font-mono whitespace-nowrap">✓ Acheteur Vérifié (Tunis)</span>
-          </div>
+        <div class="obsidian-card p-7 sm:p-8 rounded-3xl">
+          <div class="text-4xl font-display font-extrabold text-white mb-2">01</div>
+          <h3 class="text-lg font-bold text-zinc-200 mb-2">Commandez</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">Chaque article acheté vous rapporte 3 points.</p>
         </div>
 
-        <div class="obsidian-card p-7 sm:p-8 rounded-3xl space-y-4">
-          <div class="flex items-center gap-1 text-white text-sm">★★★★★</div>
-          <p class="text-xs text-zinc-300 leading-relaxed">"Commande reçue en 24h à Sousse. La livraison COD était ultra rapide et les finitions du tee dépassent mes attentes."</p>
-          <div class="pt-2 border-t border-white/10 flex justify-between items-center text-xs gap-2">
-            <span class="font-bold text-white">Mehdi S.</span>
-            <span class="text-emerald-400 text-[10px] font-mono whitespace-nowrap">✓ Acheteur Vérifié (Sousse)</span>
-          </div>
+        <div class="obsidian-card p-7 sm:p-8 rounded-3xl">
+          <div class="text-4xl font-display font-extrabold text-white mb-2">02</div>
+          <h3 class="text-lg font-bold text-zinc-200 mb-2">Cumulez</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">Vos points s'ajoutent automatiquement à chaque achat.</p>
         </div>
 
-        <div class="obsidian-card p-7 sm:p-8 rounded-3xl space-y-4">
-          <div class="flex items-center gap-1 text-white text-sm">★★★★★</div>
-          <p class="text-xs text-zinc-300 leading-relaxed">"Le Guide des Tailles a recommandé L pour 1m82 / 82kg et c'est exactement la taille idéale pour une coupe seconde peau. Bravo pour cette plateforme !"</p>
-          <div class="pt-2 border-t border-white/10 flex justify-between items-center text-xs gap-2">
-            <span class="font-bold text-white">Sami K.</span>
-            <span class="text-emerald-400 text-[10px] font-mono whitespace-nowrap">✓ Acheteur Vérifié (Sfax)</span>
-          </div>
+        <div class="obsidian-card p-7 sm:p-8 rounded-3xl">
+          <div class="text-4xl font-display font-extrabold text-white mb-2">03</div>
+          <h3 class="text-lg font-bold text-zinc-200 mb-2">Économisez</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">9 points max = 9 TND de remise, utilisable au panier dès votre prochaine commande.</p>
         </div>
+      </div>
+
+      <div class="max-w-md mx-auto obsidian-card p-5 sm:p-6 rounded-2xl space-y-3">
+        <label class="block text-[11px] font-grotesk uppercase tracking-wider text-zinc-400" for="loyalty-phone-input">Votre téléphone (8 chiffres)</label>
+        <div class="flex gap-2">
+          <input id="loyalty-phone-input" type="tel" inputmode="numeric" maxlength="8" placeholder="Ex: 55123456" oninput="onLoyaltyPhoneInput(this.value)" class="flex-1 bg-obsidian border border-white/10 focus:border-white/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          <button type="button" onclick="onLoyaltyPhoneInput(document.getElementById('loyalty-phone-input').value); playUiClickSound();" class="bg-white hover:bg-zinc-200 text-obsidian font-grotesk font-bold text-xs uppercase tracking-wider px-5 rounded-xl transition cursor-pointer">Voir</button>
+        </div>
+        <div class="flex items-center justify-between text-xs font-grotesk uppercase tracking-[0.18em] text-zinc-300 pt-1">
+          <span>Vos points</span>
+          <span id="loyalty-points-badge" class="font-mono font-bold text-white text-sm">0</span>
+        </div>
+        <p id="loyalty-status" class="text-[11px] text-zinc-500">3 points par article, max 9 points = 9 TND de remise.</p>
       </div>
     </div>
   </section>
@@ -641,57 +617,34 @@
     </div>
   </section>
 
-  <!-- NEWSLETTER -->
-  <section class="cv-auto relative z-10 border-t border-white/[0.06] bg-carbon/60 py-14 sm:py-16">
-    <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
-      <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white">REJOIGNEZ L'ORBITE ASTRON</h3>
-      <p class="text-zinc-400 text-xs sm:text-sm">Inscrivez-vous pour recevoir un code promo exclusif de 10% sur votre première commande.</p>
-      <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
-        <input type="email" id="newsletter-email" required placeholder="Votre adresse email..." class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-xs text-white outline-none focus:border-white/40" />
-        <button type="submit" class="w-full sm:w-auto bg-white hover:bg-zinc-200 text-obsidian font-grotesk font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-xl transition cursor-pointer whitespace-nowrap">
-          S'inscrire
-        </button>
-      </form>
-    </div>
-  </section>
-
   <!-- FOOTER -->
   <footer class="cv-auto relative z-10 border-t border-white/[0.06] bg-obsidian py-12 sm:py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
       <div class="flex items-center gap-4">
-        <svg class="w-7 h-9 text-white flex-shrink-0" viewBox="0 0 60 110" fill="none">
+        <svg class="w-7 h-9 text-white flex-shrink-0" viewBox="0 0 60 70" fill="none">
           <path d="M30 4 C31 24, 33 27, 54 29 C33 31, 31 34, 30 66 C29 34, 27 31, 6 29 C27 27, 29 24, 30 4 Z" fill="#ffffff"/>
         </svg>
         <div>
           <span class="font-display font-extrabold text-xl tracking-[0.24em] text-white block">ASTRON</span>
-          <span class="text-zinc-500 text-[11px]">Tunisia Performance Division • Orbital Athletic Wear</span>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs font-grotesk uppercase tracking-widest text-zinc-400">
         <a href="#collection" class="hover:text-white transition">Le Tee</a>
         <a href="#size-finder" class="hover:text-white transition">Guide des Tailles</a>
-        <button type="button" onclick="toggleAdminConsole()" class="hover:text-white transition">Console COD</button>
       </div>
 
-      <p class="text-zinc-500 text-xs text-center md:text-right">
-        &copy; 2026 ASTRON ATHLETICS. Tous droits réservés. Paiement Cash à la livraison sur toute la Tunisie.
-      </p>
+      <div class="flex flex-col items-center md:items-end gap-2.5">
+        <a id="whatsapp-link" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 font-grotesk uppercase tracking-widest text-xs px-4 py-2.5 rounded-xl transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.6.8 2 .9 2.1.1.2.1.3 0 .5-.1.2-.2.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>
+          WhatsApp
+        </a>
+        <p class="text-zinc-500 text-xs text-center md:text-right">
+          &copy; 2026 ASTRON ATHLETICS. Tous droits réservés. Paiement Cash à la livraison sur toute la Tunisie.
+        </p>
+      </div>
     </div>
   </footer>
-
-  <!-- QUICK VIEW MODAL -->
-  <div id="quickview-modal" onclick="if(event.target===this) closeQuickView()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 sm:backdrop-blur-md">
-    <div class="obsidian-card max-w-2xl w-full max-h-[92svh] overflow-y-auto rounded-3xl shadow-2xl border border-white/20">
-      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10 bg-obsidian sticky top-0 z-10">
-        <span class="font-grotesk text-xs uppercase tracking-[0.22em] text-zinc-300 font-bold">DÉTAILS TECHNIQUES DU PRODUIT</span>
-        <button type="button" onclick="closeQuickView()" aria-label="Fermer" class="text-zinc-400 hover:text-white text-2xl leading-none cursor-pointer px-1">&times;</button>
-      </div>
-      <div id="quickview-content" class="p-5 sm:p-8 grid grid-cols-1 gap-6 items-center">
-        <!-- Rendered dynamically -->
-      </div>
-    </div>
-  </div>
 
   <!-- CART & COD CHECKOUT DRAWER -->
   <div id="cart-drawer" onclick="if(event.target===this) toggleCart(false)" class="fixed inset-0 z-50 hidden justify-end bg-black/80 sm:backdrop-blur-sm">
@@ -732,6 +685,17 @@
       </div>
 
       <div id="checkout-section" class="p-5 sm:p-6 border-t border-white/10 bg-obsidian/95 space-y-4">
+        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-grotesk uppercase tracking-wider text-zinc-400">Points fidélité</span>
+            <span class="text-xs font-mono font-bold text-white"><span id="cart-loyalty-points">0</span> pts</span>
+          </div>
+          <input id="cart-loyalty-phone" type="tel" inputmode="numeric" maxlength="8" placeholder="Téléphone (8 chiffres)" oninput="onLoyaltyPhoneInput(this.value)" class="w-full bg-obsidian border border-white/10 focus:border-white/30 rounded-lg px-3 py-2 text-xs text-white outline-none" />
+          <button type="button" id="loyalty-use-btn" onclick="toggleUsePoints()" class="hidden w-full items-center justify-between bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-zinc-200 text-[11px] font-grotesk uppercase tracking-wider px-3.5 py-2.5 rounded-lg transition cursor-pointer">
+            <span id="loyalty-use-label">Utiliser mes points</span>
+            <span id="loyalty-use-value" class="font-mono font-bold text-emerald-400"></span>
+          </button>
+        </div>
         <div class="space-y-1.5 text-sm">
           <div class="flex justify-between text-zinc-400">
             <span>Sous-total</span>
@@ -740,6 +704,10 @@
           <div class="flex justify-between text-zinc-400">
             <span>Frais de livraison (Tunisie)</span>
             <span id="cart-shipping" class="font-mono">7 TND</span>
+          </div>
+          <div id="loyalty-discount-row" class="hidden justify-between text-emerald-400">
+            <span>Remise fidélité</span>
+            <span id="cart-discount" class="font-mono">-0 TND</span>
           </div>
           <div class="flex justify-between text-white font-display font-bold text-lg pt-2 border-t border-white/10">
             <span>Total à payer (COD)</span>
@@ -751,7 +719,7 @@
           <input type="text" id="cust-name" placeholder="Nom & Prénom *" required
             class="w-full bg-carbon border border-white/10 focus:border-white/40 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
 
-          <input type="tel" id="cust-phone" placeholder="Téléphone (8 chiffres, ex: 55123456) *" pattern="[0-9]{8}" maxlength="8" inputmode="numeric" required
+          <input type="tel" id="cust-phone" placeholder="Téléphone (8 chiffres, ex: 55123456) *" pattern="[0-9]{8}" maxlength="8" inputmode="numeric" required oninput="onLoyaltyPhoneInput(this.value)"
             class="w-full bg-carbon border border-white/10 focus:border-white/40 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
 
           <select id="cust-gov" required
@@ -801,6 +769,17 @@
        GOOGLE SHEETS WEB APP URL
        ========================================================================== */
     const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz-HK9ycbWOxzcIS8P7OUDOmA6mb3kElxzMTHfTfYY2TWuxMmEJt28ynPirMy2zYK6y/exec";
+
+    // Format international sans "+" ni espaces (ex: "21655123456"). Ken fargha, el bouton WhatsApp yokhfi.
+    const WHATSAPP_NUMBER = "";
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      if (!menu) return;
+      const open = force === false ? false : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !open);
+      menu.classList.toggle('flex', open);
+    }
 
     const IS_COARSE = window.matchMedia('(pointer: coarse)').matches;
     const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1029,7 +1008,6 @@
     let scene, camera, renderer, starGroup, rimLight1;
     let isDragging = false, prevMouse = { x: 0, y: 0 };
     let targetRotation = { x: 0.08, y: 0 };
-    let vibeMode = 0;
     let startTime = Date.now();
     let heroInView = true;
     let last3DFrame = 0;
@@ -1183,22 +1161,6 @@
       renderer.render(scene, camera);
     }
 
-    function toggleVibe() {
-      vibeMode = (vibeMode + 1) % 3;
-      const label = document.getElementById("vibe-label");
-
-      if (vibeMode === 0) {
-        if (rimLight1) rimLight1.color.setHex(0xe4e4e7);
-        if (label) label.textContent = "TITANIUM CHROME";
-      } else if (vibeMode === 1) {
-        if (rimLight1) rimLight1.color.setHex(0x3b82f6);
-        if (label) label.textContent = "CYBER BLUE";
-      } else {
-        if (rimLight1) rimLight1.color.setHex(0x10b981);
-        if (label) label.textContent = "OBSIDIAN EMERALD";
-      }
-    }
-
     /* ==========================================================================
        PRODUIT UNIQUE : ASTRON OBSIDIAN COMPRESSION TEE (2 VISUELS : FACE / DOS)
        ========================================================================== */
@@ -1207,8 +1169,6 @@
       name: "ASTRON Obsidian Compression Tee",
       subtitle: "Compression Pro • 250 GSM",
       price: 69,
-      gsm: "250 GSM",
-      composition: "78% Nylon Tactel, 22% Élasthanne",
       tag: "BEST SELLER",
       images: {
         front: "astron-tee-front-centered.png",
@@ -1222,7 +1182,6 @@
 
     const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
     let selectedSize = "M";
-    let studioView = "front";
     let productView = "front";
 
     function imgAlt(view) {
@@ -1246,13 +1205,6 @@
     }
 
     function syncViewButtons() {
-      document.querySelectorAll('.sv-btn').forEach(btn => {
-        const active = btn.dataset.view === studioView;
-        btn.className = `sv-btn px-3.5 py-2 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold transition cursor-pointer border ${
-          active ? 'bg-white text-obsidian border-white' : 'bg-steel text-zinc-200 hover:text-white border-white/15'
-        }`;
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
       document.querySelectorAll('.pv-btn').forEach(btn => {
         const active = btn.dataset.view === productView;
         btn.className = `pv-btn px-3.5 py-1.5 rounded-lg text-[10px] font-grotesk uppercase tracking-wider font-bold border transition cursor-pointer ${
@@ -1260,12 +1212,6 @@
         }`;
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-    }
-
-    function setStudioView(view) {
-      studioView = view;
-      swapImg(document.getElementById('stage-img'), PRODUCT.images[view], imgAlt(view));
-      syncViewButtons();
     }
 
     function setProductView(view) {
@@ -1315,16 +1261,9 @@
                 `).join('')}
               </ul>
 
-              <div class="flex flex-wrap gap-2 pt-1">
-                <span class="bg-white/10 border border-white/15 px-3 py-1 rounded-lg text-[10px] font-mono text-white">${PRODUCT.gsm}</span>
-                <span class="bg-white/10 border border-white/15 px-3 py-1 rounded-lg text-[10px] font-grotesk text-zinc-300">Nylon Tactel 78/22</span>
-                <span class="bg-white/10 border border-white/15 px-3 py-1 rounded-lg text-[10px] font-grotesk text-zinc-300">Seconde peau</span>
-              </div>
-
               <div class="pt-1">
-                <div class="flex items-center justify-between text-[11px] font-grotesk uppercase tracking-wider text-zinc-400 mb-2">
+                <div class="text-[11px] font-grotesk uppercase tracking-wider text-zinc-400 mb-2">
                   <span>Taille sélectionnée</span>
-                  <span class="text-zinc-500 font-mono">${PRODUCT.gsm}</span>
                 </div>
                 <div class="grid grid-cols-5 gap-1.5">
                   ${SIZES.map(size => `
@@ -1351,10 +1290,6 @@
                 <span>✓ Paiement à la livraison</span>
                 <span>✓ 24–48h en Tunisie</span>
               </div>
-              <button type="button" onclick="openQuickView(); playUiClickSound();"
-                class="w-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-white/25 text-zinc-200 font-grotesk text-[11px] uppercase tracking-[0.2em] py-3 rounded-xl transition cursor-pointer">
-                Détails techniques
-              </button>
             </div>
           </div>
         </article>
@@ -1367,46 +1302,6 @@
       selectedSize = size;
       playUiClickSound();
       renderProductCard();
-    }
-
-    function openQuickView() {
-      const content = document.getElementById('quickview-content');
-      if (!content) return;
-
-      content.innerHTML = `
-        <div class="space-y-4 sm:col-span-2">
-          <h4 class="font-display text-xl sm:text-2xl font-bold text-white leading-tight">${PRODUCT.name}</h4>
-          <div class="flex flex-wrap items-center gap-2 text-xs font-grotesk">
-            <span class="bg-white/10 border border-white/20 px-3 py-1 rounded-lg text-white font-mono">${PRODUCT.gsm}</span>
-            <span class="text-zinc-400">${PRODUCT.composition}</span>
-          </div>
-          <ul class="space-y-2 text-xs text-zinc-300">
-            ${PRODUCT.features.map(f => `
-              <li class="flex items-start gap-2">
-                <span class="text-white font-bold">✦</span>
-                <span>${f}</span>
-              </li>
-            `).join('')}
-          </ul>
-          <div class="pt-2">
-            <button type="button" onclick="addToCart(); closeQuickView();"
-              class="w-full bg-white hover:bg-zinc-200 text-obsidian font-grotesk font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl transition cursor-pointer">
-              Ajouter au Panier (${selectedSize}) — ${PRODUCT.price} TND
-            </button>
-          </div>
-        </div>
-      `;
-
-      const modal = document.getElementById('quickview-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeQuickView() {
-      const modal = document.getElementById('quickview-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
     }
 
     /* ==========================================================================
@@ -1467,6 +1362,101 @@
        CART & TUNISIA COD CHECKOUT
        ========================================================================== */
     let cart = JSON.parse(localStorage.getItem('astron_cart') || '[]');
+
+    const LOYALTY_POINTS_PER_ITEM = 3;
+    const LOYALTY_TND_PER_POINT = 1;
+    const LOYALTY_MAX_POINTS = 9;
+    let loyaltyPhone = localStorage.getItem('astron_loyalty_phone') || '';
+    let loyaltyPoints = loyaltyPhone.length === 8 ? getLocalPoints(loyaltyPhone) : 0;
+    let usePoints = false;
+    let loyaltyFetchSeq = 0;
+    let loyaltyDebounce = null;
+
+    function pointsToTnd(pts) {
+      if (pts < LOYALTY_MAX_POINTS) return 0;
+      return Math.floor(Math.min(pts, LOYALTY_MAX_POINTS) * LOYALTY_TND_PER_POINT);
+    }
+
+    function getLocalLedger() {
+      try { return JSON.parse(localStorage.getItem('astron_loyalty_ledger') || '{}'); } catch (e) { return {}; }
+    }
+
+    function getLocalPoints(phone) {
+      return Math.min(LOYALTY_MAX_POINTS, Math.max(0, parseInt(getLocalLedger()[phone] || '0', 10) || 0));
+    }
+
+    function setLocalPoints(phone, pts) {
+      const ledger = getLocalLedger();
+      ledger[phone] = Math.min(LOYALTY_MAX_POINTS, Math.max(0, pts));
+      localStorage.setItem('astron_loyalty_ledger', JSON.stringify(ledger));
+    }
+
+    function syncPhoneInputs(sourceEl) {
+      ['cust-phone', 'cart-loyalty-phone', 'loyalty-phone-input'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el !== sourceEl && el.value !== loyaltyPhone) el.value = loyaltyPhone;
+      });
+    }
+
+    function renderLoyalty() {
+      const badge = document.getElementById('loyalty-points-badge');
+      if (badge) badge.textContent = loyaltyPoints;
+      const cartPts = document.getElementById('cart-loyalty-points');
+      if (cartPts) cartPts.textContent = loyaltyPoints;
+      const status = document.getElementById('loyalty-status');
+      if (status) {
+        status.textContent = loyaltyPhone.length === 8
+          ? (pointsToTnd(loyaltyPoints) > 0
+              ? `Vous avez ${loyaltyPoints} pts = ${pointsToTnd(loyaltyPoints)} TND de remise, utilisable au panier.`
+              : `Encore ${LOYALTY_MAX_POINTS - loyaltyPoints} pts pour 9 TND de remise.`)
+          : '3 points par article, max 9 points = 9 TND de remise.';
+      }
+      updateCartUI();
+    }
+
+    async function lookupLoyaltyPoints(phone) {
+      const seq = ++loyaltyFetchSeq;
+      try {
+        const res = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?action=points&phone=${encodeURIComponent(phone)}`, { method: 'GET', cache: 'no-store' });
+        const data = await res.json();
+        if (seq !== loyaltyFetchSeq || phone !== loyaltyPhone) return;
+        if (data && data.ok && typeof data.points === 'number') {
+          loyaltyPoints = Math.min(LOYALTY_MAX_POINTS, Math.max(0, Math.floor(data.points)));
+          setLocalPoints(phone, loyaltyPoints);
+          renderLoyalty();
+        }
+      } catch (e) {}
+    }
+
+    function setLoyaltyPhone(raw, sourceEl) {
+      const clean = String(raw || '').replace(/\D/g, '').slice(0, 8);
+      if (sourceEl && sourceEl.value !== clean) sourceEl.value = clean;
+      if (clean !== loyaltyPhone) {
+        loyaltyPhone = clean;
+        usePoints = false;
+        if (clean) localStorage.setItem('astron_loyalty_phone', clean);
+        else localStorage.removeItem('astron_loyalty_phone');
+        loyaltyPoints = clean.length === 8 ? getLocalPoints(clean) : 0;
+      }
+      syncPhoneInputs(sourceEl);
+      renderLoyalty();
+      clearTimeout(loyaltyDebounce);
+      if (clean.length === 8) {
+        loyaltyDebounce = setTimeout(() => lookupLoyaltyPoints(clean), 350);
+      }
+    }
+
+    function onLoyaltyPhoneInput(value) {
+      const active = document.activeElement;
+      setLoyaltyPhone(value, active && active.tagName === 'INPUT' ? active : null);
+    }
+
+    function toggleUsePoints() {
+      if (pointsToTnd(loyaltyPoints) <= 0) return;
+      usePoints = !usePoints;
+      playUiClickSound();
+      updateCartUI();
+    }
 
     function saveCart() {
       localStorage.setItem('astron_cart', JSON.stringify(cart));
@@ -1534,6 +1524,11 @@
         shippingEl.className = "text-zinc-400 font-mono";
         totalEl.textContent = "0 TND";
         freeBar.textContent = "Livraison gratuite dès 150 TND";
+        usePoints = false;
+        const emptyLoyaltyBtn = document.getElementById('loyalty-use-btn');
+        if (emptyLoyaltyBtn) { emptyLoyaltyBtn.classList.add('hidden'); emptyLoyaltyBtn.classList.remove('flex'); }
+        const emptyDiscountRow = document.getElementById('loyalty-discount-row');
+        if (emptyDiscountRow) { emptyDiscountRow.classList.add('hidden'); emptyDiscountRow.classList.remove('flex'); }
         return;
       }
 
@@ -1559,12 +1554,39 @@
 
       const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
       const shipping = subtotal >= 150 ? 0 : 7;
-      const total = subtotal + shipping;
+      const availableDiscount = Math.min(pointsToTnd(loyaltyPoints), subtotal);
+      if (availableDiscount <= 0) usePoints = false;
+      const discount = usePoints ? availableDiscount : 0;
+      const total = Math.max(0, subtotal + shipping - discount);
 
       subtotalEl.textContent = `${subtotal} TND`;
       shippingEl.textContent = shipping === 0 ? "GRATUITE" : "7 TND";
       shippingEl.className = shipping === 0 ? "text-emerald-400 font-bold font-mono" : "text-zinc-400 font-mono";
       totalEl.textContent = `${total} TND`;
+
+      const loyaltyBtn = document.getElementById('loyalty-use-btn');
+      if (loyaltyBtn) {
+        if (availableDiscount > 0) {
+          loyaltyBtn.classList.remove('hidden');
+          loyaltyBtn.classList.add('flex');
+          document.getElementById('loyalty-use-label').textContent = usePoints ? 'Points utilisés ✓' : 'Utiliser mes points';
+          document.getElementById('loyalty-use-value').textContent = `-${availableDiscount} TND`;
+        } else {
+          loyaltyBtn.classList.add('hidden');
+          loyaltyBtn.classList.remove('flex');
+        }
+      }
+      const discountRow = document.getElementById('loyalty-discount-row');
+      if (discountRow) {
+        if (discount > 0) {
+          discountRow.classList.remove('hidden');
+          discountRow.classList.add('flex');
+          document.getElementById('cart-discount').textContent = `-${discount} TND`;
+        } else {
+          discountRow.classList.add('hidden');
+          discountRow.classList.remove('flex');
+        }
+      }
 
       if (subtotal >= 150) {
         freeBar.innerHTML = `<span class="text-emerald-400 font-semibold">✦ Livraison Gratuite débloquée !</span>`;
@@ -1603,9 +1625,20 @@
         const gov = document.getElementById('cust-gov').value;
         const address = document.getElementById('cust-address').value.trim();
 
+        if (/^\d{8}$/.test(phone) && phone !== loyaltyPhone) {
+          loyaltyPhone = phone;
+          loyaltyPoints = getLocalPoints(phone);
+          usePoints = false;
+          localStorage.setItem('astron_loyalty_phone', phone);
+        }
+
         const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
         const shipping = subtotal >= 150 ? 0 : 7;
-        const total = subtotal + shipping;
+        const discount = usePoints ? Math.min(pointsToTnd(loyaltyPoints), subtotal) : 0;
+        const total = Math.max(0, subtotal + shipping - discount);
+        const pointsUsed = discount / LOYALTY_TND_PER_POINT;
+        const itemCount = cart.reduce((acc, item) => acc + item.qty, 0);
+        const pointsEarned = itemCount * LOYALTY_POINTS_PER_ITEM;
         const orderRef = "AST-" + Math.floor(100000 + Math.random() * 900000);
 
         const newOrder = {
@@ -1617,6 +1650,9 @@
           items: cart.map(i => `${i.name} (${i.size}) x${i.qty}`).join(", "),
           subtotal: subtotal,
           shipping: shipping,
+          discount: discount,
+          pointsUsed: pointsUsed,
+          pointsEarned: pointsEarned,
           totalPrice: total,
           status: "PENDING",
           date: new Date().toLocaleString("fr-FR")
@@ -1637,12 +1673,22 @@
 
         playOrderChime();
 
+        const newBalance = Math.min(LOYALTY_MAX_POINTS, Math.max(0, loyaltyPoints - pointsUsed + pointsEarned));
+        setLocalPoints(phone, newBalance);
+        loyaltyPhone = phone;
+        localStorage.setItem('astron_loyalty_phone', phone);
+        loyaltyPoints = newBalance;
+        usePoints = false;
+        renderLoyalty();
+
         const receiptDetails = document.getElementById('receipt-details');
         receiptDetails.innerHTML = `
           <div><strong>Réf Commande :</strong> <span class="font-mono text-emerald-400 font-bold">${orderRef}</span></div>
           <div><strong>Client :</strong> ${name} (${phone})</div>
           <div><strong>Adresse :</strong> ${address}, ${gov}</div>
           <div><strong>Articles :</strong> ${newOrder.items}</div>
+          ${discount > 0 ? `<div><strong>Remise fidélité :</strong> <span class="text-emerald-400 font-bold">-${discount} TND</span></div>` : ''}
+          <div><strong>Points fidélité :</strong> +${pointsEarned} pts (solde : ${loyaltyPoints} pts)</div>
           <div><strong>Total à payer à la livraison (COD) :</strong> <span class="text-white font-bold text-sm font-mono">${total} TND</span></div>
         `;
 
@@ -1672,38 +1718,6 @@
        ADMIN CONSOLE
        ========================================================================== */
     let ordersStore = JSON.parse(localStorage.getItem('astron_admin_orders') || '[]');
-
-    if (ordersStore.length === 0) {
-      ordersStore = [
-        {
-          orderRef: "AST-849201",
-          customerName: "Sami Ben Ali",
-          phone: "55123456",
-          governorate: "Tunis",
-          address: "Les Berges du Lac 2",
-          items: "ASTRON Obsidian Compression Tee (L) x1",
-          subtotal: 69,
-          shipping: 7,
-          totalPrice: 76,
-          status: "CONFIRMED",
-          date: "26/11/2026, 14:20"
-        },
-        {
-          orderRef: "AST-392018",
-          customerName: "Youssef Gharbi",
-          phone: "98765432",
-          governorate: "Sousse",
-          address: "Kantaoui Resort",
-          items: "ASTRON Obsidian Compression Tee (M) x2",
-          subtotal: 138,
-          shipping: 7,
-          totalPrice: 145,
-          status: "SHIPPED",
-          date: "25/11/2026, 09:45"
-        }
-      ];
-      localStorage.setItem('astron_admin_orders', JSON.stringify(ordersStore));
-    }
 
     function saveOrdersStore() {
       localStorage.setItem('astron_admin_orders', JSON.stringify(ordersStore));
@@ -1846,6 +1860,10 @@
       {
         q: "Les frais de livraison sont-ils gratuits ?",
         a: "La livraison est fixée au tarif standard de 7 TND, et devient 100% GRATUITE pour toute commande égale ou supérieure à 150 TND."
+      },
+      {
+        q: "Et si la taille ne convient pas ?",
+        a: "Contactez-nous sous 48h après réception : échange possible si l'article n'a pas été porté et qu'il est dans son emballage d'origine."
       }
     ];
 
@@ -1871,15 +1889,6 @@
       if (ans) {
         ans.classList.toggle('hidden');
         if (icon) icon.textContent = ans.classList.contains('hidden') ? '+' : '−';
-      }
-    }
-
-    function handleNewsletter(e) {
-      e.preventDefault();
-      const email = document.getElementById('newsletter-email').value;
-      if (email) {
-        showToast("Code promo 'ASTRON10' activé pour votre e-mail !");
-        document.getElementById('newsletter-email').value = "";
       }
     }
 
@@ -1910,9 +1919,28 @@
       init3DHero();
       animate3D();
       renderProductCard();
-      updateCartUI();
+      ['loyalty-phone-input', 'cart-loyalty-phone', 'cust-phone'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && loyaltyPhone) el.value = loyaltyPhone;
+      });
+      renderLoyalty();
+      if (loyaltyPhone.length === 8) lookupLoyaltyPoints(loyaltyPhone);
       renderAdminDashboard();
       renderFAQ();
+
+      if (WHATSAPP_NUMBER) {
+        const wa = document.getElementById('whatsapp-link');
+        if (wa) {
+          wa.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+          wa.classList.remove('hidden');
+          wa.classList.add('inline-flex');
+        }
+      }
+
+      if (location.hash === '#admin') toggleAdminConsole();
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') toggleAdminConsole();
+      });
     });
   </script>
 </body>
